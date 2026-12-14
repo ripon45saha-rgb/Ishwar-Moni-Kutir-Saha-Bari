@@ -1,5 +1,6 @@
 <!doctype html>
 <html lang="bn"><head>
+<meta name="color-scheme" content="light">
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#4b1022"><title>দুর্গা পূজা মিউজিক</title>
 <style>
@@ -41,4 +42,28 @@ document.getElementById("search").oninput=draw;
 window.onYouTubeIframeAPIReady=()=>{player=new YT.Player("player",{videoId:tracks[current].id,playerVars:{playsinline:1,rel:0,modestbranding:1},events:{onReady:()=>{ready=true},onStateChange:e=>{if(e.data===YT.PlayerState.ENDED)playIndex(current+1);if(e.data===YT.PlayerState.PLAYING)document.getElementById("playBtn").textContent="⏸ বিরতি";if(e.data===YT.PlayerState.PAUSED)document.getElementById("playBtn").textContent="▶ চালাও";const d=player.getVideoData?.();if(d?.title){tracks[current].title=d.title;document.getElementById("nowTitle").textContent=d.title;draw()}},onError:()=>statusEl.textContent="এই ভিডিওটি চালানো যাচ্ছে না। পরের গান চেষ্টা করুন।"}})};
 async function loadTitles(){const results=await Promise.all(ids.map(async(id,i)=>{try{const r=await fetch("https://www.youtube.com/oembed?url="+encodeURIComponent("https://www.youtube.com/watch?v="+id)+"&format=json");if(!r.ok)throw Error();const d=await r.json();return{id,title:d.title||"গান "+(i+1)}}catch{return{id,title:"গান "+(i+1)}}}));const seen=new Set();tracks=[];for(const t of results){const k=norm(t.title);if(k&&seen.has(k))continue;if(k)seen.add(k);tracks.push(t)}if(!tracks.length)tracks=ids.map((id,i)=>({id,title:"গান "+(i+1)}));setTitle();statusEl.textContent=tracks.length<ids.length?(ids.length-tracks.length)+"টি একই নামের ডুপ্লিকেট বাদ দেওয়া হয়েছে।":"শিরোনাম পাওয়া গেলে গানের আসল নাম দেখা যাবে।"}
 const api=document.createElement("script");api.src="https://www.youtube.com/iframe_api";document.head.appendChild(api);loadTitles();
-</script></body></html>
+</script><style id="ik-unified-redesign">
+/* IK-REDESIGN-UNIFIED v1: maroon / cream / saffron theme (visual layer only) */
+:root{color-scheme:light only;--maroon:#7a1424;--maroon-2:#8f1a2c;--wine:#7a1424;--wine2:#8f1a2c;--deep:#2b070d;--ink:#2b1215;--ink-2:#3d2326;--text:#2b1215;--muted:#5e4a47;--paper:#fbf4e6;--cream:#fbf4e6;--tint:#f5e9d2;--line:#e6d5b5;--line-soft:#efe3c9;--gold:#f59e0b;--gold-lt:#fde3a7;--gold-dk:#8a4a00;--ik-saffron:#f59e0b;--ik-saffron-h:#fbb13a;--ik-on-saffron:#2b070d;--ik-focus:#7a1424;
+--lux-ink:#2b1215;--lux-wine:#7a1424;--lux-wine2:#8f1a2c;--lux-gold:#f59e0b;--lux-gold-soft:#fde3a7;--lux-paper:#fffaf0;--lux-line:#e6d5b5;--lux-muted:#5e4a47;
+--ad-ink:#2b1215;--ad-maroon:#7a1424;--ad-maroon-2:#8f1a2c;--ad-deep:#2b070d;--ad-muted:#5e4a47;--ad-paper:#fbf4e6;--ad-line:#e6d5b5;--ad-line-soft:#efe3c9;--ad-gold:#f59e0b;--ad-gold-lt:#fde3a7;--ad-gold-dk:#8a4a00}
+html{color-scheme:light}
+::placeholder{color:#6d5a58!important;opacity:1!important}
+:focus-visible{outline:3px solid var(--ik-focus)!important;outline-offset:2px!important;box-shadow:0 0 0 5px #fde3a7!important}
+.bar-in a,.navin a,.nav a,.admin-navbar a,.footer-nav a{border-radius:999px}
+.language-toggle,.lang-toggle{border-radius:999px}
+.language-toggle button{border-radius:999px;font-weight:700}
+.language-toggle button.active,.language-toggle button[aria-pressed="true"]{background:#f59e0b!important;color:#2b070d!important}
+.language-toggle button:not(.active):not([aria-pressed="true"]){background:transparent;color:inherit}
+.btn,.enter-btn,#prSubmit,.nav-cta,.problem-report-fab{background:#f59e0b!important;color:#2b070d!important;border:2px solid #f59e0b!important;border-radius:999px!important;font-weight:700;text-decoration:none}
+.btn:hover,.enter-btn:hover,#prSubmit:hover,.nav-cta:hover,.problem-report-fab:hover{background:#fbb13a!important;border-color:#fbb13a!important;color:#2b070d!important}
+.btn.secondary{background:#fff!important;color:#7a1424!important;border:2px solid #7a1424!important}
+.btn.secondary:hover{background:#fbf4e6!important;color:#7a1424!important;border-color:#7a1424!important}
+.card,.report-card,[class$="-card"]{border-radius:18px}
+input,select,textarea{border:1.5px solid #b89a63;border-radius:12px;background:#fffdf8;color:#2b1215}
+input:focus,select:focus,textarea:focus{border-color:#7a1424}
+table th,.table th{background:#f3e3c3!important;color:#2b070d!important}
+.section-head::before,.sec-head::before{content:"";display:block;width:34px;height:21px;margin:0 auto 10px;border-radius:17px 17px 0 0;background:#f59e0b;box-shadow:inset 0 -6px 0 #7a1424}
+@media(max-width:640px){.btn,.enter-btn{width:auto;max-width:100%}img,video,iframe,table{max-width:100%}}
+</style>
+</body></html>
