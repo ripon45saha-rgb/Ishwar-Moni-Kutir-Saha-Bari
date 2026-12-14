@@ -2,7 +2,7 @@
 <html lang="bn">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#2b070d"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Bengali:wght@400;500;600;700&family=Noto+Serif+Bengali:wght@400;600&family=Tiro+Bangla:ital@0;1&display=swap" rel="stylesheet">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#2b070d"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Anek+Bangla:wght@500;700;800&family=Hind+Siliguri:wght@400;500;600;700&display=swap" rel="stylesheet">
 <title>ওভারভিউ — ঈশ্বরমনি কুঠির অ্যাডমিন</title>
 <style>
 *{box-sizing:border-box}body{margin:0;font-family:Arial,"Noto Sans Bengali",sans-serif;background:#fff8eb;color:#32100e}
@@ -79,7 +79,7 @@ input,textarea,select{font:inherit;color:var(--lux-ink);background:#fffefa;borde
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition:none!important;animation:none!important}}
 </style>
 
-\n<style id="gallery-caption-editor-style">
+<style id="gallery-caption-editor-style">
 #photoList .uploaded-photo-row .photo-caption-edit{box-sizing:border-box;font:inherit;color:#291014;background:#fffefa}
 #photoList .uploaded-photo-row .photo-caption-edit:focus{outline:none;border-color:#bd8c34;box-shadow:0 0 0 3px rgba(201,154,66,.14)}
 @media(max-width:600px){#photoList .uploaded-photo-row{gap:9px!important}#photoList .uploaded-photo-row>img{width:68px!important;height:60px!important}#photoList .uploaded-photo-row>div:last-child{width:100%;padding-left:0}#photoList .uploaded-photo-row>div:last-child .btn{flex:1}}
@@ -140,6 +140,174 @@ td{font-size:15px;border-bottom-color:var(--line)}tr:hover td{background:#fbf7ef
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 
 body:not([data-admin-view="overview"]) #greetingLogs{display:none!important}
+</style>
+<style id="redesign-v3">
+/* ============================================================
+   ঈশ্বরমনি কুঠির — admin.html redesign v3 (fresh)
+   "Sidebar SaaS": desktop gets a fixed deep-maroon left
+   sidebar (brand + vertical nav + view-site/logout at the
+   bottom), light-grey content area, white page-header card,
+   colour-bar stat cards, light table headers.
+   Mobile keeps a sticky top bar + horizontal pill nav.
+   No IDs, classes used by JS, Supabase URLs, tables or
+   routes are changed.
+   ============================================================ */
+:root{
+  --ad-maroon:#7a1424; --ad-maroon-2:#5c101c; --ad-deep:#2b070d;
+  --ad-ink:#241a15; --ad-muted:#6f5f5a; --ad-gold:#b98a2e; --ad-gold-dk:#96690f;
+  --ad-gold-lt:#ecd08a; --ad-paper:#fbf7ef; --ad-line:#e7dcc4; --ad-line-soft:#f0e6d2;
+  --ad-green:#176b32; --ad-green-bg:#e6f4ea; --ad-amber:#8a6100; --ad-amber-bg:#fdf3d7;
+  --ad-red:#9b1c1c; --ad-red-bg:#fde8e8; --ad-teal:#0f766e; --ad-olive:#6b7c2e;
+  --ad-sans:"Noto Sans Bengali",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --ad-serif:"Tiro Bangla","Noto Serif Bengali",Georgia,serif;
+}
+html{-webkit-text-size-adjust:100%;scroll-padding-top:96px}
+body{font:400 16px/1.75 var(--ad-sans)!important;background:var(--ad-paper)!important;color:var(--ad-ink)!important}
+h1,h2,h3{font-family:var(--ad-serif)!important;font-weight:400!important;line-height:1.4!important;color:var(--ad-deep)!important}
+:focus-visible{outline:3px solid var(--ad-gold)!important;outline-offset:2px!important}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+.wrap{max-width:none!important;margin:0!important;padding:0!important;min-height:100svh;background:radial-gradient(110% 90% at 50% 0,#57101d 0,#2b070d 58%,#180306 100%)!important}
+#dashboard{background:#f4f1ec;min-height:100svh}
+
+/* ---------- sidebar (desktop) ---------- */
+@media(min-width:1024px){
+  #dashboard{margin-left:264px!important;padding:30px 32px 64px!important}
+  .admin-head{position:fixed!important;left:0!important;top:0!important;bottom:0!important;width:264px!important;height:auto!important;margin:0!important;padding:24px 18px 20px!important;display:flex!important;flex-direction:column!important;align-items:stretch!important;gap:0!important;background:linear-gradient(180deg,#2b070d,#4a0b11)!important;border:0!important;border-right:1px solid rgba(236,208,138,.25)!important;border-radius:0!important;box-shadow:none!important;color:var(--ad-gold-lt)!important;z-index:30}
+  .admin-brand{margin:0!important;font:400 22px/1.3 var(--ad-serif)!important;color:var(--ad-gold-lt)!important}
+  .admin-brand svg{color:var(--ad-gold)!important}
+  .admin-brand small{color:#d9bdad!important}
+  .admin-head a{margin-top:auto!important}
+  .admin-head a,.admin-head button{display:flex!important;align-items:center!important;justify-content:center!important;min-height:44px!important;padding:10px 16px!important;border:1px solid rgba(236,208,138,.45)!important;border-radius:12px!important;background:transparent!important;color:var(--ad-gold-lt)!important;font:600 14.5px/1.3 var(--ad-sans)!important;cursor:pointer!important;transition:background .2s!important}
+  .admin-head button{margin-top:10px!important}
+  .admin-head a:hover,.admin-head button:hover{background:rgba(236,208,138,.14)!important}
+  .admin-navbar{position:fixed!important;left:0!important;top:118px!important;bottom:118px!important;width:264px!important;margin:0!important;padding:6px 14px!important;display:flex!important;flex-direction:column!important;gap:5px!important;overflow-y:auto!important;background:transparent!important;border:0!important;border-radius:0!important;box-shadow:none!important;z-index:31}
+  .admin-navbar a{display:flex!important;align-items:center!important;gap:10px!important;white-space:nowrap!important;padding:12px 14px!important;border:0!important;border-radius:10px!important;background:transparent!important;color:#e8d1c0!important;font-size:15px!important;font-weight:600!important;line-height:1.4;box-shadow:none!important;transform:none!important}
+  .admin-navbar a::before{content:"◆";font-size:9px;color:var(--ad-gold)}
+  .admin-navbar a:hover,.admin-navbar a:focus{background:rgba(236,208,138,.12)!important;color:#fff!important}
+  .admin-navbar a[aria-current="page"],.admin-navbar a[aria-current="page"]:hover{background:var(--ad-gold)!important;color:#fff!important;border:0!important;box-shadow:0 6px 16px rgba(150,105,15,.35)!important}
+  .admin-navbar a[aria-current="page"]::before{color:#fff}
+  #problemReportNavCount{font-weight:800;color:var(--ad-gold-lt)}
+  .admin-navbar a[aria-current="page"] #problemReportNavCount{color:#fff}
+}
+
+/* ---------- page header card (white, not dark) ---------- */
+#dashboard>.top{padding:24px 26px!important;border-radius:18px!important;background:#fff!important;border:1px solid var(--ad-line)!important;border-bottom:3px solid var(--ad-gold)!important;box-shadow:0 8px 24px rgba(60,10,15,.06)!important;margin-bottom:20px}
+#dashboard>.top::after{content:none!important}
+#dashboard>.top h1{color:var(--ad-maroon)!important;font-size:clamp(26px,4vw,34px)!important}
+#dashboard>.top .small{color:var(--ad-muted)!important}
+.page-heading{display:flex;align-items:center;gap:10px;margin:0 0 18px;padding:14px 18px;border-radius:14px;background:#fff;border:1px solid var(--ad-line);color:var(--ad-maroon);font-weight:700}
+
+/* ---------- cards & headings ---------- */
+.card,.editor-card{background:#fff!important;border:1px solid var(--ad-line)!important;border-radius:18px!important;box-shadow:0 8px 24px rgba(60,10,15,.05)!important;padding:clamp(18px,3vw,28px)!important}
+.editor-card{margin-bottom:18px}
+.card h2,.editor-card h2{margin:0 0 4px!important;font-size:clamp(22px,3vw,27px)!important;color:var(--ad-maroon)!important}
+h1{font-size:clamp(26px,4vw,34px)!important;color:var(--ad-maroon)!important}
+.small,.editor-help{font-size:14px!important;line-height:1.7!important;color:var(--ad-muted)!important}
+.top{margin-bottom:18px}
+.editor-card>.top{padding-bottom:12px;border-bottom:1px solid var(--ad-line)}
+
+/* ---------- stat cards: top colour bars ---------- */
+.stats{gap:14px!important;margin:18px 0!important}
+.stat{position:relative;min-height:122px;padding:22px 20px 18px!important;border:1px solid var(--ad-line)!important;border-radius:16px!important;background:#fff!important;color:var(--ad-muted)!important;font-size:15px!important;font-weight:600;box-shadow:0 6px 18px rgba(60,10,15,.05)!important;overflow:hidden}
+.stat::before{content:"";position:absolute;left:0;top:0;right:0;height:4px;background:var(--ad-gold)}
+.stat:nth-child(4n+2)::before{background:var(--ad-maroon)}
+.stat:nth-child(4n+3)::before{background:var(--ad-teal)}
+.stat:nth-child(4n+4)::before{background:var(--ad-olive)}
+.stat::after{content:none!important}
+.stat b{display:block;font:400 clamp(30px,5vw,40px)/1.2 var(--ad-serif)!important;color:var(--ad-maroon)!important;margin-top:8px;font-variant-numeric:tabular-nums}
+
+/* ---------- buttons, inputs ---------- */
+.btn{min-height:44px!important;padding:10px 20px!important;border:0!important;border-radius:10px!important;background:var(--ad-maroon)!important;color:#fff!important;font:600 15px/1.4 var(--ad-sans)!important;box-shadow:none!important;cursor:pointer;transition:background .2s!important;transform:none!important;filter:none!important}
+.btn:hover{background:var(--ad-deep)!important;transform:none!important;filter:none!important;box-shadow:none!important}
+.btn.secondary{background:#f3ead4!important;color:var(--ad-maroon)!important;box-shadow:none!important}
+.btn.secondary:hover{background:#eadcb8!important}
+.btn:disabled{opacity:.6;cursor:wait}
+label{margin:16px 0 6px!important;font-size:15px!important;font-weight:600!important;color:var(--ad-ink)!important}
+input,select,textarea{font:400 16px/1.5 var(--ad-sans)!important;color:var(--ad-ink)!important;padding:11px 13px!important;border:1px solid #d9c9a5!important;border-radius:10px!important;background:#fff!important;max-width:100%}
+input[type=checkbox]{width:auto!important;accent-color:var(--ad-maroon);padding:0!important}
+input[type=file]{padding:10px!important}
+input:focus,select:focus,textarea:focus{outline:none!important;border-color:var(--ad-gold)!important;box-shadow:0 0 0 3px rgba(185,138,46,.18)!important}
+
+/* ---------- tables: light header ---------- */
+.table-wrap{border:1px solid var(--ad-line)!important;border-radius:14px!important;box-shadow:none!important;overflow:auto;-webkit-overflow-scrolling:touch}
+table{background:#fff!important}
+th{background:#f7f0dd!important;color:var(--ad-maroon)!important;font-size:14px!important;font-weight:700!important;white-space:nowrap;padding:13px!important;border-bottom:2px solid var(--ad-line)!important}
+td{font-size:15px!important;border-bottom:1px solid var(--ad-line-soft)!important;padding:13px!important}
+tbody tr:nth-child(even) td{background:#fffdf7!important}
+tbody tr:hover td{background:#fbf7ef!important}
+.empty{padding:32px 16px!important;color:var(--ad-muted)!important;text-align:center}
+
+/* ---------- district bars ---------- */
+#districtBreakdown>div{padding:12px;border-radius:12px;background:#fffaf0;border:1px solid var(--ad-line-soft)}
+#districtBreakdown>div>div:last-child>div{box-shadow:0 2px 7px rgba(91,17,24,.12)}
+
+/* ---------- editor grids & rows ---------- */
+.editor-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.committee-editor-row,.editor-nav-row{border-radius:12px}
+.committee-editor-row{background:var(--ad-paper);border:1px solid var(--ad-line)}
+.save-row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.msg.err{background:var(--ad-red-bg)!important;color:var(--ad-red)!important;border:1px solid #f1b9b9}
+.ok{color:var(--ad-green)!important;font-weight:700}
+
+/* ---------- problem reports ---------- */
+#problemReportsSection .report-filter{min-height:45px;background:#fff;border-color:#d9c9a5;border-radius:10px}
+#problemReportsSection .report-card{position:relative;border:1px solid var(--ad-line)!important;border-left:4px solid var(--ad-gold)!important;border-radius:14px!important;background:#fff!important;padding:19px!important;margin:13px 0!important;box-shadow:0 4px 14px rgba(60,10,15,.05)!important}
+#problemReportsSection .report-badge{background:#f3ead4!important;color:var(--ad-maroon)!important;border:1px solid #eddbb4;padding:5px 10px}
+#problemReportsSection .report-badge.status-new{background:var(--ad-amber-bg);color:var(--ad-amber);border-color:#ecd9a0}
+#problemReportsSection .report-badge.status-in_progress{background:#e8eefc;color:#1d4ed8;border-color:#c3d4f5}
+#problemReportsSection .report-badge.status-resolved{background:var(--ad-green-bg);color:var(--ad-green);border-color:#bfe3c8}
+#problemReportsSection .report-detail{background:#f9f5ed;border:1px solid var(--ad-line-soft);line-height:1.8;color:#49312d}
+#problemReportsSection .report-card h3{color:var(--ad-maroon)!important}
+
+/* ---------- uploaded photos ---------- */
+.uploaded-photo-row{border-bottom:1px solid var(--ad-line-soft)!important}
+#photoList .uploaded-photo-row .photo-caption-edit{background:#fff!important}
+
+/* ---------- login: single centred card, art hidden ---------- */
+#loginBox.login-shell{grid-template-columns:1fr!important;max-width:480px!important;width:calc(100% - 32px)!important;margin:56px auto!important;border-radius:24px!important;overflow:hidden!important;box-shadow:0 30px 70px rgba(0,0,0,.5)!important;background:#fffdf7!important}
+.login-art{display:none!important}
+.login-form-side{padding:34px 30px 26px!important}
+.login-mobile-brand{display:flex!important;align-items:center!important;gap:12px!important;margin-bottom:20px!important}
+.login-mobile-brand span{display:grid!important;place-items:center!important;width:52px!important;height:52px!important;border-radius:50%!important;background:var(--ad-maroon)!important;color:var(--ad-gold-lt)!important;font:400 28px/1 var(--ad-serif)!important}
+.login-mobile-brand b{display:block!important;font:400 23px/1.3 var(--ad-serif)!important;color:var(--ad-maroon)!important}
+.login-mobile-brand small{display:block!important;font-size:13px!important;color:var(--ad-muted)!important}
+.login-kicker,.login-art-note,.login-eyebrow{letter-spacing:.4px!important;font-size:13px!important;font-weight:600!important}
+.login-art h1,.login-form-head h2{font-family:var(--ad-serif)!important;font-weight:400!important}
+.login-copyright{letter-spacing:.4px!important;font-size:12px!important;text-align:center!important}
+.login-form-side label{font-size:15px!important}
+.login-security-note{font-size:13px!important}
+.login-submit{background:linear-gradient(135deg,#8a1a2c,#5c101c)!important;box-shadow:0 10px 22px rgba(95,13,19,.25)!important}
+
+/* ---------- responsive: mobile = top bar + pill nav ---------- */
+@media(max-width:1023px){
+  .wrap{background:var(--ad-paper)!important}
+  #dashboard{margin-left:0!important;padding:0!important;background:transparent!important;min-height:0}
+  .wrap{padding:14px 12px 48px!important}
+  .admin-head{position:static!important;width:auto!important;height:auto!important;flex-direction:row!important;align-items:center!important;gap:10px!important;padding:12px 14px!important;margin-bottom:12px!important;background:linear-gradient(120deg,#2b070d,#5c101c)!important;border:1px solid rgba(236,208,138,.35)!important;border-radius:16px!important;color:var(--ad-gold-lt)!important;box-shadow:0 10px 26px rgba(60,10,15,.18)!important}
+  .admin-brand{margin-right:auto!important;font-size:19px!important}
+  .admin-brand small{display:none!important}
+  .admin-head a{display:none!important}
+  .admin-head a,.admin-head button{margin-top:0!important}
+  .admin-head button{min-height:40px!important}
+  .admin-navbar{position:sticky!important;top:8px!important;left:auto!important;bottom:auto!important;width:auto!important;flex-direction:row!important;gap:4px!important;overflow-x:auto!important;padding:6px!important;margin:0 0 18px!important;background:#fff!important;border:1px solid var(--ad-line)!important;border-radius:14px!important;box-shadow:0 6px 20px rgba(60,10,15,.06)!important;z-index:20}
+  .admin-navbar a{white-space:nowrap!important;padding:10px 14px!important;border:0!important;border-radius:10px!important;background:transparent!important;color:var(--ad-muted)!important;font-size:14.5px!important;box-shadow:none!important}
+  .admin-navbar a::before{content:none!important}
+  .admin-navbar a:hover,.admin-navbar a:focus{background:var(--ad-paper)!important;color:var(--ad-maroon)!important}
+  .admin-navbar a[aria-current="page"],.admin-navbar a[aria-current="page"]:hover{background:var(--ad-maroon)!important;color:#fff!important;box-shadow:none!important}
+  #dashboard>.top{padding:20px!important}
+  .editor-grid{grid-template-columns:1fr}
+  .stats{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+  .card,.editor-card{padding:18px 16px!important}
+  .save-row .btn{flex:1 1 140px}
+  #loginBox.login-shell{margin:32px auto!important}
+}
+@media(max-width:460px){
+  .stats{grid-template-columns:1fr!important}
+  .btn{padding:11px 14px!important;font-size:14px!important}
+  .login-form-side{padding:28px 20px 22px!important}
+}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+
 </style>
 </head>
 <body data-admin-view="overview">
@@ -292,8 +460,8 @@ body:not([data-admin-view="overview"]) #greetingLogs{display:none!important}
 
 <div class="card" style="margin-bottom:18px"><h2>আগে থেকে থাকা ছবি</h2><div class="small">Website তৈরির সময় দেওয়া পুরোনো ছবিগুলো এখান থেকে Hide/Show করতে পারবেন।</div><div id="staticPhotoList" style="margin-top:12px">Loading...</div><div class="save-row" style="margin-top:12px"><button class="btn" onclick="saveStaticPhotos()">পরিবর্তন Save করুন</button><span id="staticPhotoStatus" class="small"></span></div></div>
 <div class="card" style="margin-bottom:18px"><h2>আপলোড করা ছবি</h2><div id="photoList" class="small">Loading...</div></div>
-<div class="card" id="visitorSection"><div class="top"><h2>দর্শনার্থীর তথ্য</h2><input id="search" style="max-width:330px" placeholder="নাম / জেলা / উপজেলা খুঁজুন..." oninput="render()"></div>
-<div id="status" class="small"></div><div class="table-wrap"><table><thead><tr><th>#</th><th>নাম</th><th>জেলা</th><th>উপজেলা</th><th>মতামত</th><th>Rating</th><th>সময়</th></tr></thead>
+<div class="card" id="visitorSection"><div class="top"><h2>দর্শনার্থীর তথ্য</h2><input id="search" style="max-width:330px" placeholder="নাম / জেলা / উপজেলা খুঁজুন..." aria-label="নাম, জেলা বা উপজেলা দিয়ে দর্শনার্থী খুঁজুন" oninput="render()"></div>
+<div id="status" class="small"></div><div class="table-wrap"><table><caption class="sr-only">দর্শনার্থীর তথ্যের তালিকা</caption><thead><tr><th>#</th><th>নাম</th><th>জেলা</th><th>উপজেলা</th><th>মতামত</th><th>Rating</th><th>সময়</th></tr></thead>
 <tbody id="rows"><tr><td colspan="7" class="empty">Loading...</td></tr></tbody></table></div></div>
 </section></div>
 <script>
@@ -573,7 +741,7 @@ function renderProblemReports(){
  list.innerHTML=rows.map(x=>{
   const id=Number(x.id);const created=x.created_at?new Date(x.created_at).toLocaleString('bn-BD'):'সময় নেই';
   const pageLink=String(x.page_url||'');const safeLink=/^https?:\/\//i.test(pageLink)?pageLink:'';
-  return `<article class="report-card"><div class="top" style="margin-bottom:6px"><div><span class="report-badge">${esc(PROBLEM_ISSUE_LABELS[x.issue_type]||x.issue_type||'অন্যান্য')}</span> <span class="report-badge">#${id}</span><h3 style="margin-top:8px;color:#6f1118">${esc(x.page_title||'শিরোনাম নেই')}</h3></div><span class="report-badge">${esc(PROBLEM_STATUS_LABELS[x.status]||x.status||'নতুন')}</span></div>
+  return `<article class="report-card"><div class="top" style="margin-bottom:6px"><div><span class="report-badge">${esc(PROBLEM_ISSUE_LABELS[x.issue_type]||x.issue_type||'অন্যান্য')}</span> <span class="report-badge">#${id}</span><h3 style="margin-top:8px;color:#6f1118">${esc(x.page_title||'শিরোনাম নেই')}</h3></div><span class="report-badge status-${esc(x.status||'new')}">${esc(PROBLEM_STATUS_LABELS[x.status]||x.status||'নতুন')}</span></div>
   <div class="report-meta"><span>🕒 ${esc(created)}</span>${x.contact?`<span>✉️ ${esc(x.contact)}</span>`:''}${safeLink?`<a href="${esc(safeLink)}" target="_blank" rel="noopener noreferrer">🔗 রিপোর্টের পেজ খুলুন</a>`:''}</div>
   <div class="small">পেজ URL: ${esc(pageLink||'দেওয়া হয়নি')}</div><div class="report-detail">${esc(x.details||'বিবরণ দেওয়া হয়নি')}</div>
   <label for="pr-note-${id}">অ্যাডমিন নোট</label><textarea id="pr-note-${id}" maxlength="3000" placeholder="যা পরীক্ষা করেছেন বা যা করতে হবে…">${esc(x.admin_note||'')}</textarea>
@@ -711,4 +879,74 @@ async function saveWebsiteEditor(){
  }catch(e){st.textContent='❌ Save হয়নি: '+e.message;}
 }
 </script>
+<style id="redesign-layer">
+/* ===== Ishwarmoni Kutir admin — redesign layer (design only; markup, IDs, JS, Supabase untouched) ===== */
+:root{--lux-ink:#2B1215;--lux-wine:#9E1220;--lux-wine2:#B3141E;--lux-gold:#F0883E;--lux-gold-soft:#FBE3CF;--lux-paper:#fff;--lux-line:#E9DDD8;--lux-muted:#7A5F62;--lux-shadow:0 6px 22px rgba(43,18,21,.07);
+--maroon:#9E1220;--deep:#240A12;--ink:#2B1215;--muted:#6F5558;--gold:#D9692A;--gold-lt:#F7C9A0;--paper:#FBF7F4;--line:#E9DDD8;
+--alta:#B3141E;--par:linear-gradient(var(--alta) 0 5px,transparent 5px 7px,var(--alta) 7px 10px);
+--sans:"Hind Siliguri","Anek Bangla","Noto Sans Bengali",system-ui,sans-serif;
+--serif:"Anek Bangla","Hind Siliguri","Noto Serif Bengali",system-ui,sans-serif}
+html,body{font-family:var(--sans);background:var(--paper);color:var(--ink)}
+body{font-size:16.5px;line-height:1.65}
+h1,h2,h3{font-family:var(--serif);font-weight:800;letter-spacing:0}
+:focus-visible{outline:3px solid var(--lux-gold);outline-offset:2px}
+::selection{background:var(--lux-gold);color:#2B1215}
+/* header + lal-par */
+.admin-head{background:var(--deep);color:#fff;border-bottom:10px solid transparent;border-image:var(--par) 10}
+.admin-brand{font-family:var(--serif);font-weight:800}
+.admin-head a,.admin-head button{border-radius:99px;min-height:40px}
+.admin-navbar{background:var(--paper);border-bottom:1px solid var(--line);gap:6px;overflow-x:auto;-webkit-overflow-scrolling:touch}
+.admin-navbar a{border-radius:99px;border:1px solid var(--line);background:#fff;color:var(--ink);font-weight:500;white-space:nowrap;min-height:40px}
+.admin-navbar a:hover,.admin-navbar a:focus{border-color:var(--alta);color:var(--alta)}
+.admin-navbar a[aria-current="page"],.admin-navbar a[aria-current="page"]:hover{background:var(--alta);color:#fff;border-color:var(--alta)}
+.page-heading{font-family:var(--serif)}
+/* cards + stats */
+.card,.editor-card{background:#fff;border:1px solid var(--line);border-radius:14px;box-shadow:var(--lux-shadow)}
+.card h2,.editor-card h2{font-family:var(--serif);font-weight:800;color:var(--ink)}
+.stats .stat{background:#fff;border:1px solid var(--line);border-left:5px solid var(--alta);border-radius:12px;box-shadow:none}
+.stats .stat:hover{transform:none;box-shadow:var(--lux-shadow)}
+.stats .stat:before,.stats .stat:after{display:none}
+.stats .stat b,.stats .stat:has(#avg) b{font-family:var(--serif);font-weight:800;color:var(--alta)}
+/* controls */
+.btn{border-radius:99px;font-weight:600;background:var(--alta);color:#fff;border:1.5px solid var(--alta);min-height:42px}
+.btn:hover{background:var(--maroon);color:#fff}
+.btn.secondary{background:transparent;color:var(--alta);border-color:var(--alta)}
+.btn.secondary:hover{background:#B3141E12;color:var(--alta)}
+#dashboard>.top{background:var(--deep);color:#fff;border-radius:14px}
+#dashboard>.top .btn:not(.secondary){background:var(--lux-gold);color:#2B1215;border-color:var(--lux-gold)}
+#dashboard>.top .btn.secondary{color:#fff;border-color:#ffffff88}
+.editor-card>.top{background:var(--paper);color:var(--ink);border-bottom:1px solid var(--line)}
+input:not([type=checkbox]):not([type=radio]):not([type=file]),select,textarea{border:1px solid var(--line);border-radius:10px;background:#fff;color:var(--ink);font-family:var(--sans);min-height:44px}
+input:focus,textarea:focus,select:focus{border-color:var(--alta);box-shadow:0 0 0 3px #B3141E22;outline:none}
+input[type=checkbox]{accent-color:var(--alta)}
+label{font-weight:600;color:var(--ink)}
+.editor-help,.small{color:var(--muted)}
+.save-row .btn{min-width:160px}
+.msg.err,.err{color:#9B1C1C}.ok{color:#176B32}
+/* tables */
+th{background:var(--deep);color:#fff;font-family:var(--serif);font-weight:700}
+tbody tr:nth-child(even) td{background:#FBF7F4}
+tbody tr:hover td{background:#FBE3CF55}
+td{border-color:var(--line)}
+/* photos + reports */
+#photoList .uploaded-photo-row{border:1px solid var(--line);border-radius:12px;background:#fff}
+#photoList .uploaded-photo-row .photo-caption-edit:focus{border-color:var(--alta)}
+#problemReportsSection .report-card{border:1px solid var(--line);border-left:5px solid var(--alta);border-radius:12px;background:#fff}
+#problemReportsSection .report-card a{color:var(--alta);font-weight:600}
+#problemReportsSection .report-badge{border-radius:99px}
+#districtBreakdown>div>div:last-child>div{background:var(--alta)}
+/* login */
+.login-art{background:linear-gradient(165deg,#4A1424,#240A12 70%)}
+.login-art h1,.login-brand-mark{font-family:var(--serif);font-weight:800}
+.login-art-mandala{opacity:.35}
+.login-form-side{background:var(--paper)}
+.login-form-head h2{font-family:var(--serif);font-weight:800}
+.login-input-wrap{border-radius:10px;border:1px solid var(--line);background:#fff}
+.login-input-wrap:focus-within{border-color:var(--alta);box-shadow:0 0 0 3px #B3141E22}
+.login-submit{background:var(--alta);color:#fff;border-radius:99px;font-weight:600;min-height:46px}
+.login-submit:hover{background:var(--maroon)}
+.login-lock{background:#FBE3CF;color:var(--alta)}
+@media (max-width:760px){.admin-head{padding-left:12px;padding-right:12px}table{font-size:14px}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
 </body></html>

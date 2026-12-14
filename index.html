@@ -242,7 +242,122 @@ body:not(.entered){overflow:hidden}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
 
 </style>
-</head>
+<link href="https://fonts.googleapis.com/css2?family=Anek+Bangla:wght@400;600;800&family=Hind+Siliguri:wght@400;600;700&display=swap" rel="stylesheet"><style>
+/* ===== Ishwarmoni Kutir — redesign layer (design only; markup, IDs, JS untouched) ===== */
+:root{--maroon:#9E1220;--maroon-2:#7A0F1A;--deep:#240A12;--ink:#2B1215;--ink-2:#4A2A2E;--muted:#6F5558;
+--gold:#D9692A;--gold-dk:#A8480F;--gold-lt:#F7C9A0;--paper:#FBF7F4;--tint:#F6EEE9;--line:#E9DDD8;--line-soft:#F1E7E2;
+--alta:#B3141E;--shiuli:#F0883E;--r:14px;
+--sans:"Hind Siliguri","Anek Bangla","Noto Sans Bengali",system-ui,sans-serif;
+--serif:"Anek Bangla","Hind Siliguri","Noto Serif Bengali",system-ui,sans-serif;
+--shadow-sm:0 1px 8px rgba(43,18,21,.06);--shadow-md:0 10px 28px rgba(43,18,21,.10);--shadow-lg:0 22px 50px rgba(43,18,21,.16);
+--par:linear-gradient(var(--alta) 0 5px,transparent 5px 7px,var(--alta) 7px 10px)}
+body{font-family:var(--sans);font-size:17px;line-height:1.75;background:var(--paper);color:var(--ink)}
+h1,h2,h3,.brand{font-family:var(--serif);letter-spacing:0}
+h1,h2{font-weight:800}h3{font-weight:700}
+:focus-visible{outline:3px solid var(--shiuli);outline-offset:2px}
+::selection{background:var(--shiuli);color:#2B1215}
+/* lal-par: the red-bordered sari stripe */
+.nav::before,.site-footer::before{content:"";position:absolute;left:0;right:0;top:0;height:10px;background:var(--par)}
+.nav{background:var(--paper);border-bottom:1px solid var(--line);box-shadow:none}
+.navin{padding-top:max(16px,calc(env(safe-area-inset-top) + 14px));padding-bottom:8px}
+.brand{color:var(--alta);font-weight:800}
+.links a{font-family:var(--sans);font-weight:500;color:var(--ink)}
+.links a::after{background:var(--alta)}
+.mobile-menu-btn,.site-notification-bell{min-width:44px;min-height:44px;border-radius:10px;border:1px solid var(--line);background:#fff;color:var(--alta)}
+.language-toggle button.active,.welcome-language-toggle button.active{background:var(--alta);color:#fff}
+.nav-cta{background:var(--alta);color:#fff;border-radius:99px}
+/* welcome gate */
+.welcome{background:radial-gradient(110% 90% at 50% 0,#4A1424 0,var(--deep) 62%,#14050A 100%)}
+.welcome-card{border-radius:20px;border:0;box-shadow:0 0 0 1px #F0883E55,var(--shadow-lg)}
+.welcome-card::before{background:var(--par);height:10px}
+.welcome-card h1,.welcome-kicker{font-family:var(--serif)}
+.enter-btn{background:var(--shiuli);color:#2B1215;border-radius:99px;font-weight:600}
+.enter-btn:hover{background:#F59A57}
+.visitor-form input:focus,.visitor-form select:focus,.visitor-form textarea:focus{border-color:var(--alta);box-shadow:0 0 0 3px #B3141E22}
+/* hero */
+.pro-hero{background-color:var(--deep);border-bottom:10px solid transparent;border-image:var(--par) 10}
+.pro-hero-overlay{background:linear-gradient(180deg,rgba(36,10,18,.55) 0,rgba(36,10,18,.35) 40%,rgba(36,10,18,.88) 100%)}
+.pro-hero h1{font-weight:800;font-size:clamp(42px,9.5vw,92px);line-height:1.15;text-shadow:0 2px 22px rgba(0,0,0,.4)}
+.pro-hero p{max-width:52ch}
+.pro-badge{background:rgba(36,10,18,.55);border:1px solid #F0883E88;color:#FBE3CF;border-radius:99px}
+.pro-hero-actions a,.btn{border-radius:99px;font-weight:600;background:var(--shiuli);color:#2B1215;border-color:var(--shiuli)}
+.pro-hero-actions a:hover,.btn:hover{background:#F59A57;color:#2B1215}
+.pro-hero-actions a.outline,.btn.ghost{background:transparent;color:#fff;border:1.5px solid #ffffffaa}
+.hero-scroll{color:#FBE3CF}
+/* quick links */
+.quick-link{border-radius:var(--r);border:1px solid var(--line);border-top:4px solid var(--alta);box-shadow:var(--shadow-sm)}
+.quick-link:hover{box-shadow:var(--shadow-md)}
+.quick-link b{font-family:var(--serif);color:var(--ink)}
+/* section heads: sentence case, no tracked caps */
+.eyebrow{letter-spacing:0;text-transform:none;font-size:15px;font-weight:600;color:var(--alta)}
+.eyebrow::before{background:var(--alta);height:2px;width:26px}
+.section-head h2{font-size:clamp(28px,5.4vw,44px);color:var(--ink)}
+.section-head p{color:var(--muted);max-width:60ch}
+#kali-puja .eyebrow{color:var(--shiuli)}
+/* countdown becomes the chalchitra arch */
+#utsav{background:var(--tint)}
+.countdown-box{position:relative;max-width:520px;margin:0 auto 56px;padding:84px 24px 30px;color:#FBEFE9;text-align:center;
+border-radius:999px 999px 18px 18px;background:#3A101C;border:0;
+box-shadow:0 0 0 8px var(--tint),0 0 0 9px var(--alta),0 0 0 18px var(--tint),0 0 0 19px #F0883E99,0 0 0 30px var(--tint),0 0 0 31px #B3141E55}
+.countdown-box::before{opacity:.25}
+.countdown-title{font-family:var(--serif);font-weight:800;color:#fff}
+.countdown-sub{color:#E7C9C0}
+.countdown-unit{background:#240A12;border:0;border-radius:10px}
+.countdown-num{font-family:var(--serif);font-weight:800;color:#fff}
+.countdown-label{color:#E7C9C0}
+/* schedule timeline */
+.timeline::before{width:6px;left:0;background:repeating-linear-gradient(90deg,var(--alta) 0 2px,transparent 2px 4px)}
+.event{border-radius:var(--r);border:1px solid var(--line);box-shadow:var(--shadow-sm)}
+.event::before{background:var(--paper);border:3px solid var(--alta)}
+.event .date,.date{color:var(--alta);font-family:var(--serif);font-weight:700}
+.utsav-note{border-radius:var(--r);border:1px dashed var(--shiuli);background:#fff;color:var(--ink-2)}
+/* puja days */
+.puja-days-section{background:var(--paper)}
+.puja-day-card{border-radius:var(--r);border-left:5px solid var(--alta);background:#fff}
+.puja-day-number{font-family:var(--serif);font-weight:800;color:var(--alta)}
+.puja-day-name{font-family:var(--serif);font-weight:800}
+.puja-day-link{color:var(--alta);font-weight:600}
+.puja-day-card:hover{background:var(--alta);color:#fff}
+.puja-day-card:hover .puja-day-number,.puja-day-card:hover .puja-day-name,.puja-day-card:hover .puja-day-desc,.puja-day-card:hover .puja-day-link{color:#fff}
+/* galleries */
+#past{background:#fff}#kali-puja{background:var(--deep)}#lokkhi-puja{background:var(--tint)}
+.gallery-grid>div{border-radius:10px;border:0;box-shadow:var(--shadow-sm)}
+.uploaded-photo-caption{font-family:var(--sans)}
+.modal{background:rgba(20,5,10,.95)}
+/* about / location / prasad */
+#about{background:#fff}
+.about-grid .card h3{font-family:var(--serif);font-weight:800}
+.highlight{border-left:4px solid var(--alta);background:var(--tint);border-radius:0 var(--r) var(--r) 0}
+#location{background:var(--tint)}
+.location-facts li b{color:var(--alta)}
+.map-card{border-radius:var(--r);background:linear-gradient(160deg,#3A101C,#240A12);color:#FBEFE9}
+.map-actions a{border-radius:99px;font-weight:600}
+#prasadSection{background:#fff}
+#prasadCard{border:2px dashed var(--shiuli);border-radius:var(--r);background:var(--paper)}
+#prasadTitle{font-family:var(--serif);font-weight:800}
+/* problem report */
+.problem-report-section{background:var(--tint)}
+.problem-report-card{border-radius:var(--r);border:1px solid var(--line);box-shadow:var(--shadow-sm);background:#fff}
+.problem-report-card h2{font-family:var(--serif)}
+.problem-report-card input:focus,.problem-report-card select:focus,.problem-report-card textarea:focus{border-color:var(--alta);box-shadow:0 0 0 3px #B3141E22}
+.problem-report-card button[type=submit]{background:var(--alta);color:#fff;border-radius:99px;font-weight:600}
+.problem-report-fab{background:var(--shiuli);color:#2B1215;border-radius:99px;font-weight:600}
+/* notifications */
+.site-notification-panel{border-radius:16px;border:1px solid var(--line);box-shadow:var(--shadow-lg);background:var(--paper)}
+.site-notification-head h2{font-family:var(--serif);font-weight:800}
+.site-notification-item.unread{border-left:4px solid var(--alta);background:#fff}
+.site-notification-badge{background:var(--alta);color:#fff}
+.site-notification-category{color:var(--alta)}
+/* footer */
+.site-footer{position:relative;background:var(--deep);color:#E0C6BE;padding-top:84px}
+.site-footer h3,.site-footer h4{font-family:var(--serif);color:#fff}
+.footer-nav a:hover{color:var(--shiuli)}
+.contact-fb{border-radius:99px}
+.admin-link{color:#B79A9C}
+@media (max-width:760px){body{font-size:16.5px}.countdown-box{padding-top:72px;margin-bottom:46px}.event{grid-template-columns:1fr}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+
+</style></head>
 <body>
 <nav class="nav" aria-label="প্রধান মেনু">
  <div class="navin">
