@@ -3,7 +3,7 @@
 <head>
 <meta name="color-scheme" content="light">
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#2b070d"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Bengali:wght@400;500;600;700&family=Noto+Serif+Bengali:wght@400;600&family=Tiro+Bangla:ital@0;1&display=swap" rel="stylesheet">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#FFF7ED"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Bengali:wght@400;500;600;700&family=Noto+Serif+Bengali:wght@400;600&family=Tiro+Bangla:ital@0;1&display=swap" rel="stylesheet">
 <title>ওয়েবসাইট এডিটর — ঈশ্বরমনি কুঠির অ্যাডমিন</title>
 <style>
 *{box-sizing:border-box}body{margin:0;font-family:Arial,"Noto Sans Bengali",sans-serif;background:#fff8eb;color:#32100e}
@@ -219,10 +219,6 @@ body:not([data-admin-view="overview"]) #greetingLogs{display:none!important}
 </div>
 </div>
 
-<div class="card" id="greetingLogs" style="margin-top:18px">
-
-<div class="top"><div><h2>শারদীয়া শুভেচ্ছা কার্ড ডাউনলোড</h2><div class="small">একই chandipath_clicks টেবিলে নতুন রেকর্ড হিসেবে নাম, ফরম্যাট ও সময় রাখা হচ্ছে।</div></div><button class="btn secondary" onclick="loadGreetingCardLogs()">কার্ড রিপোর্ট Refresh</button></div>
-<div class="stats"><div class="stat">মোট ডাউনলোড<b id="gcTotal">—</b></div><div class="stat">আজকের ডাউনলোড<b id="gcToday">—</b></div><div class="stat">Story / Post<b id="gcFormats">—</b></div></div>
 <div id="gcStatus" class="small">কার্ড রিপোর্ট লোড হয়নি।</div>
 <div class="table-wrap"><table style="min-width:650px"><thead><tr><th>#</th><th>নাম</th><th>ফরম্যাট</th><th>ডাউনলোডের সময়</th></tr></thead><tbody id="gcRows"><tr><td colspan="4" class="empty">লোড হচ্ছে…</td></tr></tbody></table></div>
 </div>
@@ -309,7 +305,7 @@ if(!email||!password)return showMsg("ইমেইল ও পাসওয়ার�
 const loginButton=document.getElementById("loginButton");if(loginButton){loginButton.disabled=true;loginButton.innerHTML='<span>যাচাই করা হচ্ছে…</span><span>•••</span>'}
 try{let r=await fetch(SUPABASE_URL+"/auth/v1/token?grant_type=password",{method:"POST",headers:{"apikey":SUPABASE_KEY,"Content-Type":"application/json"},body:JSON.stringify({email,password})}),d=await r.json();
 if(!r.ok)throw Error(d.error_description||d.msg||"Login failed");accessToken=d.access_token;sessionStorage.setItem("ishwarmani_admin_token",accessToken);if(d.refresh_token)sessionStorage.setItem("ishwarmani_admin_refresh",d.refresh_token);
-document.getElementById("loginBox").style.display="none";document.getElementById("dashboard").style.display="block";loadVisitors();loadPhotos();loadWebsiteEditor();loadCommitteeEditor();loadStaticPhotos();loadGreetingCardLogs();loadProblemReports()}catch(e){showMsg(e.message)}finally{if(loginButton){loginButton.disabled=false;loginButton.innerHTML='<span>নিরাপদে প্রবেশ করুন</span><span aria-hidden="true">→</span>'}}}
+document.getElementById("loginBox").style.display="none";document.getElementById("dashboard").style.display="block";loadVisitors();loadPhotos();loadWebsiteEditor();loadCommitteeEditor();loadStaticPhotos();loadProblemReports()}catch(e){showMsg(e.message)}finally{if(loginButton){loginButton.disabled=false;loginButton.innerHTML='<span>নিরাপদে প্রবেশ করুন</span><span aria-hidden="true">→</span>'}}}
 async function loadVisitors(){
 document.getElementById("status").textContent="তথ্য লোড হচ্ছে...";
 try{let r=await fetch(SUPABASE_URL+"/rest/v1/visitors?select=*&order=created_at.desc",{headers:h()}),d=await r.json();
@@ -599,7 +595,7 @@ async function saveProblemReport(id,btn){
 function logout(){sessionStorage.removeItem("ishwarmani_admin_token");sessionStorage.removeItem("ishwarmani_admin_refresh");accessToken="";location.reload()}
 
 
-if(accessToken){document.getElementById("loginBox").style.display="none";document.getElementById("dashboard").style.display="block";loadVisitors();loadPhotos();loadWebsiteEditor();loadCommitteeEditor();loadStaticPhotos();loadGreetingCardLogs();loadProblemReports()}
+if(accessToken){document.getElementById("loginBox").style.display="none";document.getElementById("dashboard").style.display="block";loadVisitors();loadPhotos();loadWebsiteEditor();loadCommitteeEditor();loadStaticPhotos();loadProblemReports()}
 
 let websiteContentCache={};
 const defaultNav=[
@@ -735,5 +731,234 @@ input:focus,select:focus,textarea:focus{border-color:#7a1424}
 table th,.table th{background:#f3e3c3!important;color:#2b070d!important}
 .section-head::before,.sec-head::before{content:"";display:block;width:34px;height:21px;margin:0 auto 10px;border-radius:17px 17px 0 0;background:#f59e0b;box-shadow:inset 0 -6px 0 #7a1424}
 @media(max-width:640px){.btn,.enter-btn{width:auto;max-width:100%}img,video,iframe,table{max-width:100%}}
+</style>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Noto+Serif+Bengali:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style id="flow-redesign-20261227">
+:root{
+ --flow-orange:#F97316;--flow-orange-dk:#EA580C;--flow-ink:#1F2937;--flow-muted:#6B7280;
+ --flow-bg:#FFFDF9;--flow-cream:#FFF7ED;--flow-line:#F1E4D8;--flow-card:#FFFFFF;
+ --maroon:#EA580C;--maroon-2:#C2410C;--deep:#1F2937;--ink:#1F2937;--ink-2:#374151;
+ --muted:#6B7280;--gold:#F97316;--gold-dk:#EA580C;--gold-lt:#FFEDD5;--paper:#FFFDF9;
+ --tint:#FFF7ED;--line:#F1E4D8;--line-soft:#FAEFE3;--alta:#F97316;--shiuli:#FB923C;
+ --cream:#FFF7ED;--text:#1F2937;--white:#fff;--r:16px;
+ --sans:"Hind Siliguri","Noto Sans Bengali",system-ui,sans-serif;
+ --serif:"Noto Serif Bengali","Hind Siliguri",Georgia,serif;
+ --shadow-sm:0 1px 6px rgba(31,41,55,.06);--shadow-md:0 10px 28px rgba(31,41,55,.09);
+ --shadow-lg:0 22px 50px rgba(31,41,55,.14);--par:none;
+}
+html{background:var(--flow-bg)}
+body{background:var(--flow-bg)!important;color:var(--flow-ink)!important;
+ font-family:var(--sans)!important}
+h1,h2,h3,.brand,.countdown-title,.puja-day-name,.event b{font-family:var(--serif)!important;
+ color:var(--flow-ink)}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--flow-orange);outline-offset:2px}
+::selection{background:#FED7AA;color:#7C2D12}
+
+/* ===== header / nav: সাদা, গাঢ় লেখা (Flow desktop) ===== */
+.nav::before,.bar{background:rgba(255,255,255,.96)!important;backdrop-filter:blur(12px);
+ border-bottom:1px solid var(--flow-line)!important;box-shadow:0 1px 10px rgba(31,41,55,.05)}
+.brand{color:var(--flow-ink)!important;font-weight:700}
+.brand svg{color:var(--flow-orange)!important}
+.language-toggle{background:#fff!important;border:1px solid var(--flow-line)!important}
+.language-toggle button{color:var(--flow-ink)!important}
+.language-toggle button.active{background:var(--flow-orange)!important;color:#fff!important}
+.site-notification-bell,.mobile-menu-btn{background:#fff!important;color:var(--flow-ink)!important;
+ border:1px solid var(--flow-line)!important}
+.site-notification-bell:hover,.mobile-menu-btn:hover{background:var(--flow-cream)!important}
+.site-notification-badge{border-color:#fff!important;background:#DC2626!important}
+.back-top{color:var(--flow-orange-dk)!important;font-weight:600}
+.push-enable-btn{display:inline-flex;align-items:center;gap:7px;min-height:42px;padding:9px 18px;
+ border:0;border-radius:10px;background:var(--flow-orange);color:#fff;cursor:pointer;
+ font:600 15px/1.4 var(--sans);white-space:nowrap}
+.push-enable-btn:hover{background:var(--flow-orange-dk)}
+.push-enable-btn[disabled]{opacity:.75;cursor:default}
+@media(max-width:760px){.nav .push-enable-btn{display:none}}
+
+/* drawer: সাদা background, গাঢ় পড়া-যায় লেখা */
+.links{background:#fff!important;border-left:1px solid var(--flow-line)!important;
+ box-shadow:-18px 0 44px rgba(31,41,55,.16)!important}
+.links a{color:var(--flow-ink)!important;border-radius:12px}
+#siteMenu{background:#fff!important}
+#siteMenu a,#siteMenu span,#siteMenu li,#siteMenu div{color:var(--flow-ink)!important;opacity:1!important}
+#siteMenu a:hover{color:var(--flow-orange-dk)!important;background:var(--flow-cream)!important}
+.links a:hover,.links a:focus-visible{background:var(--flow-cream)!important;
+ color:var(--flow-orange-dk)!important}
+.nav:has(.links.mobile-open)::after{background:rgba(31,41,55,.35)!important}
+
+/* ===== hero: Flow-এর মতো হালকা, লেখা বামে ছবি ডানে ===== */
+.pro-hero{background:linear-gradient(180deg,#FFFDF9,#FFF7ED)!important;color:var(--flow-ink)!important;
+ min-height:auto!important;text-align:left!important;place-items:stretch!important}
+.pro-hero-overlay{display:none!important}
+.pro-hero::before{content:"";position:absolute;left:auto!important;top:calc(var(--nav-h,64px) + 34px);right:max(20px,6vw);
+ width:min(44vw,560px);height:min(58vh,520px);border-radius:24px;
+ background:url("temple.jpg") center 55%/cover no-repeat;
+ box-shadow:0 24px 60px rgba(31,41,55,.18);border:6px solid #fff}
+.pro-hero-content{position:relative;z-index:1;max-width:1180px;width:100%;margin:0 auto;
+ padding:calc(var(--nav-h,64px) + 64px) 20px 84px!important}
+.pro-badge{background:#FFEDD5!important;color:#C2410C!important;border:0!important;font-weight:600}
+.pro-hero h1{color:var(--flow-ink)!important;text-shadow:none!important;font-weight:800;
+ max-width:11ch;font-size:clamp(44px,7vw,84px)!important}
+.pro-hero p{color:#4B5563!important;font-family:var(--sans)!important;max-width:34ch}
+.orn{justify-content:flex-start!important;color:var(--flow-orange)!important}
+.pro-hero-actions{justify-content:flex-start!important}
+.btn,.pro-hero-actions a{background:var(--flow-orange)!important;color:#fff!important;
+ border-radius:12px!important;font-weight:600}
+.btn:hover,.pro-hero-actions a:hover{background:var(--flow-orange-dk)!important;color:#fff!important}
+.pro-hero-actions a.outline,.btn.ghost,.btn.secondary{background:#fff!important;
+ color:var(--flow-orange-dk)!important;border:1.5px solid var(--flow-orange)!important}
+.pro-hero-actions a.outline:hover,.btn.ghost:hover,.btn.secondary:hover{
+ background:var(--flow-cream)!important;color:var(--flow-orange-dk)!important}
+.push-status{margin-top:14px;font-size:15px;color:#9A3412;min-height:24px}
+@media(max-width:900px){
+ .pro-hero{text-align:center!important}
+ .pro-hero::before{position:relative;top:auto;right:auto;display:block;
+  width:calc(100% - 32px);height:300px;margin:calc(var(--nav-h,64px) + 18px) auto 0}
+ .pro-hero-content{padding:28px 20px 56px!important}
+ .pro-hero h1{margin-left:auto;margin-right:auto}
+ .pro-hero p{margin-left:auto;margin-right:auto}
+ .orn,.pro-hero-actions{justify-content:center!important}
+ .pro-hero-actions a{width:100%;max-width:420px}
+}
+
+/* ===== section / card ===== */
+main>section{background:var(--flow-bg)}
+#about,#gallery,#lokkhi-puja,#location,.puja-days-section,.problem-report-section{background:#fff!important}
+#utsav,#past,#prasadSection,#kali-puja{background:var(--flow-cream)!important;color:var(--flow-ink)!important}
+.eyebrow{color:var(--flow-orange-dk)!important;font-weight:700}
+.section-head h2,#kali-puja h2{color:var(--flow-ink)!important;font-weight:800}
+.section-head p,#kali-puja .section-head p{color:var(--flow-muted)!important}
+.card,.about-grid .card,#prasadCard,.problem-report-card,.person,.puja-day-card{
+ background:#fff!important;border:1px solid var(--flow-line)!important;border-radius:18px!important;
+ box-shadow:var(--shadow-sm)!important;color:var(--flow-ink)!important}
+.about-grid .card h3,#prasadTitle,.location-address h3,.puja-day-name{color:var(--flow-ink)!important}
+.highlight{background:#FFEDD5!important;color:#7C2D12!important;border-radius:14px!important}
+.highlight h3,.about-grid .card .highlight h3{color:#9A3412!important}
+.puja-day-number,.puja-day-link,.date{color:var(--flow-orange-dk)!important}
+.puja-day-desc,.event div+div,.location-address p,.small{color:var(--flow-muted)!important}
+.event{border-color:var(--flow-line)!important}
+.about-img{border-radius:20px!important;box-shadow:var(--shadow-md)!important}
+
+/* countdown: সাদা card, গেরুয়া সংখ্যা (Flow) */
+.countdown-box{background:#fff!important;color:var(--flow-ink)!important;
+ border:1.5px solid #FDBA74!important;border-radius:22px!important;box-shadow:var(--shadow-sm)}
+.countdown-title{color:var(--flow-ink)!important;font-weight:700}
+.countdown-sub{color:var(--flow-muted)!important}
+.countdown-unit{background:#FFF7ED!important;border:1.5px solid #FDBA74!important;border-radius:14px!important}
+.countdown-num{color:var(--flow-orange)!important;font-family:var(--serif)!important;font-weight:800}
+.countdown-label{color:var(--flow-ink)!important}
+
+/* gallery / tabs (Flow gallery) */
+.tabs-in a,.tab{border-radius:99px!important}
+.tabs a[aria-current="page"],.tabs-in a[aria-current="page"]{
+ background:var(--flow-orange)!important;color:#fff!important}
+.gallery-grid>div,.gallery>div,.gallery figure{background:#fff!important;
+ border:1px solid var(--flow-line)!important;border-radius:16px!important;box-shadow:var(--shadow-sm)}
+.uploaded-photo-caption{color:var(--flow-ink)!important;background:#fff!important;
+ border-top:1px solid var(--flow-line)!important;font-family:var(--sans)}
+.page-head{background:linear-gradient(180deg,#FFFDF9,#FFF7ED)!important;color:var(--flow-ink)!important}
+.page-head::before,.page-head::after{display:none!important;content:none!important}
+.ph-in{position:relative;z-index:1}
+.eyebrow::before,.eyebrow::after{display:none!important;content:none!important}
+.back,a.back{display:inline-block;background:var(--flow-orange)!important;color:#fff!important;
+button[type=submit]{background:var(--flow-orange)!important;color:#fff!important;border:0!important;border-radius:12px!important}
+button[type=submit]:hover{background:var(--flow-orange-dk)!important}padding:12px 26px;border-radius:99px;text-decoration:none}
+.back:hover{background:var(--flow-orange-dk)!important}
+.login-mobile-brand b{color:var(--flow-ink)!important}
+.login-mobile-brand span{background:#FFEDD5!important;color:var(--flow-orange-dk)!important}
+html,body{background:var(--flow-bg)!important}
+body::before,body::after{background:none!important}
+.wrap{background:var(--flow-bg)!important}
+.section-head::before,.sec-head::before{display:none!important;content:none!important}
+.page-head h1{color:var(--flow-ink)!important;font-weight:800}
+.page-head p,.kicker{color:var(--flow-muted)!important}
+.kicker{color:var(--flow-orange-dk)!important;font-weight:700}
+.note{color:var(--flow-muted)!important}
+.back{color:var(--flow-orange-dk)!important;font-weight:700}
+.person .num{background:#FFEDD5!important;color:#C2410C!important}
+.person .role{color:var(--flow-orange-dk)!important}
+.person .name{color:var(--flow-ink)!important}
+
+/* location / map card */
+.map-card{background:#fff!important;color:var(--flow-ink)!important;
+ border:1.5px solid #FDBA74!important;border-radius:22px!important;box-shadow:var(--shadow-sm)}
+.map-card h3{color:var(--flow-ink)!important}
+.map-card p{color:var(--flow-muted)!important}
+
+/* form input */
+input,select,textarea{background:#fff!important;color:var(--flow-ink)!important;
+ border:1px solid #E5D5C3!important;border-radius:12px!important;font-family:var(--sans)!important}
+input:focus,select:focus,textarea:focus{outline:2px solid var(--flow-orange)!important;
+ border-color:var(--flow-orange)!important}
+label{color:var(--flow-ink)!important}
+.enter-btn,.problem-report-card button[type=submit],.problem-report-fab{
+ background:var(--flow-orange)!important;color:#fff!important;border-radius:12px!important}
+.enter-btn:hover{background:var(--flow-orange-dk)!important}
+
+/* visitor optional section (gate নয়) */
+.welcome{position:static!important;inset:auto!important;z-index:auto!important;
+ display:block!important;overflow:visible!important;padding:clamp(48px,7vw,80px) 20px!important;
+ background:#fff!important}
+.welcome.hide{opacity:1!important;visibility:visible!important;pointer-events:auto!important}
+.welcome-card{box-shadow:var(--shadow-md)!important;border:1px solid var(--flow-line)!important;
+ border-top:5px solid var(--flow-orange)!important;border-radius:22px!important;background:#fff!important}
+.welcome-card::before{content:"ॐ"!important;background:none!important;height:auto!important;
+ color:var(--flow-orange)!important}
+.welcome-card h1{color:var(--flow-ink)!important}
+.welcome-kicker{color:var(--flow-orange-dk)!important;font-weight:700}
+.visitor-optional-note{text-align:center;color:var(--flow-muted);font-size:15px;margin-top:6px}
+.visitor-form h2{color:var(--flow-ink)!important;border-top:1px solid var(--flow-line)!important}
+.visitor-error{color:#B91C1C!important}
+.visitor-success{color:#15803D!important}
+
+/* notification panel */
+.site-notification-panel{background:#fff!important;border:1px solid var(--flow-line)!important;color:var(--flow-ink)!important}
+.site-notification-head{background:#fff!important;color:var(--flow-ink)!important;
+ border-bottom:1px solid var(--flow-line)}
+.site-notification-head button{color:var(--flow-ink)!important}
+.site-notification-item{border-bottom:1px solid var(--flow-line)!important}
+.site-notification-item:hover{background:var(--flow-cream)!important}
+.site-notification-item h3{color:var(--flow-ink)!important}
+.site-notification-category{background:#FFEDD5!important;color:#9A3412!important}
+.site-notification-tools button{background:#fff!important;color:var(--flow-orange-dk)!important;
+ border:1px solid #FDBA74!important}
+
+/* footer: হালকা */
+.site-footer{background:#FFF7ED!important;color:#4B5563!important;border-top:1px solid var(--flow-line)}
+.site-footer::before{background:var(--flow-orange)!important}
+.footer-om{color:var(--flow-orange)!important}
+.site-footer h3{color:var(--flow-ink)!important}
+.contact-fb{border:1.5px solid var(--flow-orange)!important;color:var(--flow-orange-dk)!important;
+ background:#fff!important}
+.admin-link{color:#9CA3AF!important}
+
+/* ===== admin / notifications / send: Flow admin-এর মতো হালকা dashboard ===== */
+.wrap{color:var(--flow-ink)}
+.login-shell,.login-art,.login-form-side{background:#fff!important;color:var(--flow-ink)!important}
+.login-art{background:linear-gradient(180deg,#FFF7ED,#FFEDD5)!important}
+.login-art h1,.login-form-head h2{color:var(--flow-ink)!important}
+.login-kicker,.login-eyebrow,.login-art-note{color:var(--flow-orange-dk)!important}
+.login-art-lead,.login-art-foot,.login-form-head p,.login-security-note,.login-copyright{
+ color:var(--flow-muted)!important}
+.login-brand-mark,.login-lock{color:var(--flow-orange)!important}
+.admin-head{background:#fff!important;color:var(--flow-ink)!important;
+ border-bottom:1px solid var(--flow-line)!important}
+.admin-brand{color:var(--flow-ink)!important}
+.admin-brand svg{color:var(--flow-orange)!important}
+.admin-head a,.admin-head button{color:var(--flow-orange-dk)!important}
+.admin-navbar{background:#fff!important;border-bottom:1px solid var(--flow-line)!important}
+.admin-navbar a{color:var(--flow-ink)!important;border-radius:99px!important}
+.admin-navbar a:hover{background:var(--flow-cream)!important;color:var(--flow-orange-dk)!important}
+.admin-navbar a[aria-current="page"]{background:var(--flow-orange)!important;color:#fff!important}
+.stat{background:#FFF7ED!important;border:1px solid var(--flow-line)!important;
+ border-radius:16px!important;color:var(--flow-ink)!important}
+.stat b{color:var(--flow-orange-dk)!important;font-family:var(--serif)}
+.hero{background:linear-gradient(180deg,#FFFDF9,#FFF7ED)!important;color:var(--flow-ink)!important;
+ border:1px solid var(--flow-line)!important;border-radius:20px!important}
+.hero h1{color:var(--flow-ink)!important}
+.muted,.status{color:var(--flow-muted)!important}
+table{color:var(--flow-ink)}
+th{background:#FFF7ED!important;color:var(--flow-ink)!important}
+td{border-color:var(--flow-line)!important}
 </style>
 </body></html>

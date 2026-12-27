@@ -4,7 +4,7 @@
 <meta name="color-scheme" content="light">
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<meta name="theme-color" content="#2b070d">
+<meta name="theme-color" content="#FFF7ED">
 <meta name="description" content="ঈশ্বরমনি কুঠির, সাহা বাড়ি — খড়মা, দেওয়ানগঞ্জ, জামালপুর।">
 <title>ঈশ্বরমনি কুঠির | সাহা বাড়ি</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -28,7 +28,7 @@
 <!-- PWA: installable app metadata -->
 <link rel="manifest" href="/manifest.webmanifest">
 <link rel="icon" type="image/png" sizes="192x192" href="/icons/icon-192.png">
-<meta name="theme-color" content="#26050a">
+<meta name="theme-color" content="#FFF7ED">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
@@ -366,7 +366,7 @@ box-shadow:0 0 0 8px var(--tint),0 0 0 9px var(--alta),0 0 0 18px var(--tint),0 
   <div class="nav-tools">
    <div class="language-toggle" role="group" aria-label="Choose language"><button type="button" data-language="bn" class="active" aria-pressed="true">বাংলা</button><button type="button" data-language="en" aria-pressed="false">EN</button></div>
    <button id="siteNotificationBell" class="site-notification-bell" type="button" aria-label="নোটিফিকেশন খুলুন" onclick="openSiteNotifications()"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9a6 6 0 0 1 12 0c0 6 2 7 2 7H4s2-1 2-7"/><path d="M10 20a2 2 0 0 0 4 0"/></svg><span id="siteNotificationBadge" class="site-notification-badge" hidden>0</span></button>
-   <button class="mobile-menu-btn" type="button" aria-label="মেনু" aria-expanded="false" aria-controls="siteMenu" onclick="toggleSiteMenu(this)"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+   <button type="button" class="push-enable-btn" data-push-enable>নোটিফিকেশন চালু করুন</button><button class="mobile-menu-btn" type="button" aria-label="মেনু" aria-expanded="false" aria-controls="siteMenu" onclick="toggleSiteMenu(this)"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
   </div>
  </div>
  <div class="links" id="siteMenu">
@@ -379,35 +379,7 @@ document.addEventListener('click',e=>{const m=document.querySelector('.links'),b
 document.addEventListener('keydown',e=>{if(e.key==='Escape'){const m=document.querySelector('.links'),b=document.querySelector('.mobile-menu-btn');if(m&&m.classList.contains('mobile-open')){m.classList.remove('mobile-open');if(b)b.setAttribute('aria-expanded','false');}const md=document.getElementById('modal');if(md)md.classList.remove('open');}});
 </script>
 
-<header class="welcome" id="welcome">
- <div class="welcome-card visitor-card">
-  <div class="language-toggle welcome-language-toggle" role="group" aria-label="Choose language">
-   <button type="button" data-language="bn" class="active" aria-pressed="true">বাংলা</button>
-   <button type="button" data-language="en" aria-pressed="false">EN</button>
-  </div>
-  <div class="welcome-kicker">সবার জন্য উন্মুক্ত</div>
-  <h1>ঈশ্বরমনি কুঠির</h1>
-  <p class="welcome-subtitle">সাহা বাড়ি</p>
-  <p class="welcome-place">খড়মা • দেওয়ানগঞ্জ • জামালপুর</p>
-  <div class="visitor-form">
-   <h2>দর্শনার্থী তথ্য</h2>
-   <label for="visitorName">আপনার নাম :</label>
-   <input id="visitorName" type="text" autocomplete="name" placeholder="আপনার নাম লিখুন">
-   <label>দর্শনার্থী বা ভক্তবৃন্দ কোথা হতে মন্দির দর্শন করতে এসেছেন :</label>
-   <label for="visitorDistrict">জেলা :</label>
-   <select id="visitorDistrict"><option value="">জেলা নির্বাচন করুন</option></select>
-   <label for="visitorUpazila">উপজেলা :</label>
-   <select id="visitorUpazila" disabled><option value="">আগে জেলা নির্বাচন করুন</option></select>
-   <label for="visitorOpinion">মন্দির নিয়ে আপনার মতামত :</label>
-   <textarea id="visitorOpinion" rows="3" placeholder="আপনার মতামত লিখুন..."></textarea>
-   <label for="visitorRating">১০ এর মধ্যে রেটিং :</label>
-   <input id="visitorRating" type="text" inputmode="numeric" placeholder="০/১০, ৯/১০, ১০/১০" aria-describedby="ratingHelp">
-   <p class="small" id="ratingHelp">মন্দিরের পরিবেশ, প্রতিমা, ব্যবহার, প্রসাদ ব্যবস্থাকে আপনি ১০ এর মধ্যে কত রেটিং করবেন?</p>
-   <button class="enter-btn" type="button" onclick="submitVisitorInfo()">প্রবেশ করুন</button>
-   <p id="visitorError" class="visitor-error" role="alert"></p>
-  </div>
- </div>
-</header>
+
 
 <section class="pro-hero" id="home">
  <div class="pro-hero-overlay"></div>
@@ -416,11 +388,11 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape'){const m=document.qu
   <h1>ঈশ্বরমনি কুঠির</h1>
   <div class="orn" aria-hidden="true"><i></i></div>
   <p>ভক্তি • ঐতিহ্য • পারিবারিক পূজার স্মৃতি</p>
-  <div class="pro-hero-actions"><a href="#about">মন্দির সম্পর্কে</a><a href="#utsav" class="outline">পূজার সময়সূচি</a></div>
+  <div class="pro-hero-actions"><button type="button" class="push-enable-btn" data-push-enable>নোটিফিকেশন চালু করুন</button><a href="#about">মন্দির সম্পর্কে</a><a href="#utsav" class="outline">পূজার সময়সূচি</a></div>
  </div>
 </section>
 
-<main id="siteContent">
+<p class="push-status" data-push-status role="status" aria-live="polite" style="text-align:center"></p><main id="siteContent">
 <section id="about" class="about">
  <div class="container">
   <div class="section-head"><div class="eyebrow">আমাদের মন্দির</div><h2 id="contentAboutTitle">ঈশ্বরমনি কুঠির, সাহা বাড়ি</h2><p id="contentAboutText">ভক্তি, ঐতিহ্য ও পারিবারিক পূজার স্মৃতিকে একসাথে ধরে রাখার একটি ছোট্ট ডিজিটাল ঠিকানা।</p></div>
@@ -551,11 +523,8 @@ const bdUpazilas={"ঢাকা":["ঢাকা উত্তর সিটি ক
 
 function enterSite(){
   document.body.classList.add('entered');
-  const w=document.getElementById('welcome');
   const s=document.getElementById('siteContent');
-  if(w) w.classList.add('hide');
   if(s) s.classList.add('show');
-  setTimeout(()=>{if(w) w.style.display='none'; window.scrollTo(0,0);},500);
 }
 
 const SUPABASE_URL='https://evkjwiicnzruijfthwpm.supabase.co';
@@ -592,9 +561,9 @@ async function submitVisitorInfo(){
       err.textContent='তথ্য সংরক্ষণ করা যায়নি। আবার চেষ্টা করুন।';
       return;
     }
-    err.textContent='';
+    err.textContent='ধন্যবাদ! আপনার তথ্য সংরক্ষণ হয়েছে।';
+    err.classList.add('visitor-success');
     localStorage.setItem('ishwarmaniVisitorInfo_v2', JSON.stringify({name,district,upazila,opinion,rating,savedAt:Date.now()}));
-    enterSite();
   }catch(e){
     console.error('Supabase connection error:',e);
     err.textContent='ইন্টারনেট সংযোগের সমস্যা হয়েছে। আবার চেষ্টা করুন।';
@@ -604,17 +573,7 @@ async function submitVisitorInfo(){
 function openImg(src){document.getElementById('modalImg').src=src;document.getElementById('modal').classList.add('open')}
 function openLightbox(src){openImg(src)}
 
-(function(){
-  try{
-    const saved=localStorage.getItem('ishwarmaniVisitorInfo_v2');
-    if(saved){
-      const info=JSON.parse(saved);
-      if(info && info.name && info.district && info.upazila){
-        enterSite();
-      }
-    }
-  }catch(e){}
-})();
+enterSite();
 
 (function(){
  const ds=document.getElementById('visitorDistrict'), us=document.getElementById('visitorUpazila');
@@ -793,6 +752,31 @@ body:not(.entered) .problem-report-fab,body:not(.entered) #problemReportSection{
 @media(max-width:520px){.problem-report-fab{right:10px;bottom:10px;padding:11px 13px;font-size:12px}.problem-report-section{padding:45px 13px}}
 </style>
 <button type="button" class="problem-report-fab" onclick="document.getElementById('problemReportSection').scrollIntoView({behavior:'smooth',block:'start'})">⚠️ সমস্যা জানান</button>
+<section class="welcome" id="welcome" aria-label="দর্শনার্থী তথ্য (ঐচ্ছিক)">
+ <div class="welcome-card visitor-card">
+  <div class="welcome-kicker">সবার জন্য উন্মুক্ত</div>
+  <h1>ঈশ্বরমনি কুঠির</h1>
+  <p class="welcome-subtitle">সাহা বাড়ি</p>
+  <p class="welcome-place">খড়মা • দেওয়ানগঞ্জ • জামালপুর</p>
+  <div class="visitor-form">
+   <h2>দর্শনার্থী তথ্য</h2><p class="visitor-optional-note">এটি সম্পূর্ণ ঐচ্ছিক। তথ্য না দিলেও ওয়েবসাইটের সবকিছু দেখা যাবে।</p>
+   <label for="visitorName">আপনার নাম :</label>
+   <input id="visitorName" type="text" autocomplete="name" placeholder="আপনার নাম লিখুন">
+   <label>দর্শনার্থী বা ভক্তবৃন্দ কোথা হতে মন্দির দর্শন করতে এসেছেন :</label>
+   <label for="visitorDistrict">জেলা :</label>
+   <select id="visitorDistrict"><option value="">জেলা নির্বাচন করুন</option></select>
+   <label for="visitorUpazila">উপজেলা :</label>
+   <select id="visitorUpazila" disabled><option value="">আগে জেলা নির্বাচন করুন</option></select>
+   <label for="visitorOpinion">মন্দির নিয়ে আপনার মতামত :</label>
+   <textarea id="visitorOpinion" rows="3" placeholder="আপনার মতামত লিখুন..."></textarea>
+   <label for="visitorRating">১০ এর মধ্যে রেটিং :</label>
+   <input id="visitorRating" type="text" inputmode="numeric" placeholder="০/১০, ৯/১০, ১০/১০" aria-describedby="ratingHelp">
+   <p class="small" id="ratingHelp">মন্দিরের পরিবেশ, প্রতিমা, ব্যবহার, প্রসাদ ব্যবস্থাকে আপনি ১০ এর মধ্যে কত রেটিং করবেন?</p>
+   <button class="enter-btn" type="button" onclick="submitVisitorInfo()">তথ্য জমা দিন</button>
+   <p id="visitorError" class="visitor-error" role="alert"></p>
+  </div>
+ </div>
+</section>
 <section id="problemReportSection" class="problem-report-section" aria-labelledby="problemReportTitle">
  <div class="problem-report-card">
   <div class="eyebrow">🛠️ ওয়েবসাইট সহায়তা</div>
@@ -988,6 +972,326 @@ input:focus,select:focus,textarea:focus{border-color:#7a1424}
 table th,.table th{background:#f3e3c3!important;color:#2b070d!important}
 .section-head::before,.sec-head::before{content:"";display:block;width:34px;height:21px;margin:0 auto 10px;border-radius:17px 17px 0 0;background:#f59e0b;box-shadow:inset 0 -6px 0 #7a1424}
 @media(max-width:640px){.btn,.enter-btn{width:auto;max-width:100%}img,video,iframe,table{max-width:100%}}
+</style>
+
+<script id="push-subscribe-20261227">
+/* Push notification চালু করা: permission -> subscribe -> Supabase-এ সংরক্ষণ।
+   VAPID public key Supabase setup-এর পর এখানে বসবে (public key, secret নয়)।
+   Private key/secret কখনো এই file-এ নয় — সেটা Edge Function-এর secret-এ থাকবে। */
+(function(){
+  var VAPID_PUBLIC_KEY = "__VAPID_PUBLIC_KEY__"; /* TODO: Supabase setup-এর পর আসল public key */
+  var statusEls = document.querySelectorAll("[data-push-status]");
+  var btns = document.querySelectorAll("[data-push-enable]");
+  function setStatus(msg){ statusEls.forEach(function(el){ el.textContent = msg; }); }
+  function setBtn(text, disabled){ btns.forEach(function(b){ b.textContent = text; b.disabled = !!disabled; }); }
+  function urlBase64ToUint8Array(base64String){
+    var padding = "=".repeat((4 - base64String.length % 4) % 4);
+    var base64 = (base64String + padding).replace(/-/g, "+").replace(/_/g, "/");
+    var raw = atob(base64); var out = new Uint8Array(raw.length);
+    for (var i = 0; i < raw.length; i++) out[i] = raw.charCodeAt(i);
+    return out;
+  }
+  async function currentSubscription(){
+    if (!("serviceWorker" in navigator) || !("PushManager" in window)) return null;
+    var reg = await navigator.serviceWorker.getRegistration();
+    if (!reg) return null;
+    return reg.pushManager.getSubscription();
+  }
+  async function refreshState(){
+    if (!("Notification" in window) || !("serviceWorker" in navigator) || !("PushManager" in window)){
+      setBtn("নোটিফিকেশন চালু করুন", false); return;
+    }
+    if (Notification.permission === "denied"){
+      setBtn("নোটিফিকেশন বন্ধ আছে", true);
+      setStatus("ব্রাউজারের সেটিংস থেকে এই ওয়েবসাইটের নোটিফিকেশন allow করুন।"); return;
+    }
+    try{
+      var sub = await currentSubscription();
+      if (sub && Notification.permission === "granted"){
+        setBtn("নোটিফিকেশন চালু আছে", true);
+        setStatus("নোটিফিকেশন চালু আছে। নতুন ঘোষণা এলে এই ডিভাইসে পৌঁছাবে।");
+      }
+    }catch(e){}
+  }
+  async function enablePush(){
+    if (!("Notification" in window) || !("serviceWorker" in navigator) || !("PushManager" in window)){
+      setStatus("এই ব্রাউজারে push নোটিফিকেশন সাপোর্ট করে না।"); return;
+    }
+    if (!VAPID_PUBLIC_KEY || VAPID_PUBLIC_KEY.indexOf("__") === 0){
+      setStatus("নোটিফিকেশন ব্যবস্থা সেটআপ চলছে। শীঘ্রই চালু হবে।"); return;
+    }
+    try{
+      setBtn("অপেক্ষা করুন…", true);
+      var permission = await Notification.requestPermission();
+      if (permission !== "granted"){
+        setBtn("নোটিফিকেশন চালু করুন", false);
+        setStatus("নোটিফিকেশন allow করা হয়নি। allow করলে পূজার ঘোষণা সরাসরি পাবেন।"); return;
+      }
+      var reg = await navigator.serviceWorker.register("sw.js");
+      await navigator.serviceWorker.ready;
+      var sub = await reg.pushManager.getSubscription();
+      if (!sub){
+        sub = await reg.pushManager.subscribe({
+          userVisibleOnly: true,
+          applicationServerKey: urlBase64ToUint8Array(VAPID_PUBLIC_KEY)
+        });
+      }
+      var json = sub.toJSON();
+      var res = await fetch(SUPABASE_URL + "/rest/v1/push_subscriptions?on_conflict=endpoint", {
+        method: "POST",
+        headers: {
+          "apikey": SUPABASE_PUBLISHABLE_KEY,
+          "Content-Type": "application/json",
+          "Prefer": "resolution=merge-duplicates,return=minimal"
+        },
+        body: JSON.stringify({
+          endpoint: json.endpoint,
+          p256dh: json.keys && json.keys.p256dh,
+          auth: json.keys && json.keys.auth,
+          user_agent: navigator.userAgent
+        })
+      });
+      if (!res.ok) throw new Error("save failed " + res.status);
+      setBtn("নোটিফিকেশন চালু আছে", true);
+      setStatus("ধন্যবাদ! নোটিফিকেশন চালু হয়েছে। নতুন ঘোষণা এলে এই ডিভাইসে পৌঁছাবে।");
+    }catch(e){
+      console.error("Push subscribe failed:", e);
+      setBtn("নোটিফিকেশন চালু করুন", false);
+      setStatus("নোটিফিকেশন চালু করা যায়নি। আবার চেষ্টা করুন।");
+    }
+  }
+  btns.forEach(function(b){ b.addEventListener("click", enablePush); });
+  refreshState();
+})();
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Noto+Serif+Bengali:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style id="flow-redesign-20261227">
+:root{
+ --flow-orange:#F97316;--flow-orange-dk:#EA580C;--flow-ink:#1F2937;--flow-muted:#6B7280;
+ --flow-bg:#FFFDF9;--flow-cream:#FFF7ED;--flow-line:#F1E4D8;--flow-card:#FFFFFF;
+ --maroon:#EA580C;--maroon-2:#C2410C;--deep:#1F2937;--ink:#1F2937;--ink-2:#374151;
+ --muted:#6B7280;--gold:#F97316;--gold-dk:#EA580C;--gold-lt:#FFEDD5;--paper:#FFFDF9;
+ --tint:#FFF7ED;--line:#F1E4D8;--line-soft:#FAEFE3;--alta:#F97316;--shiuli:#FB923C;
+ --cream:#FFF7ED;--text:#1F2937;--white:#fff;--r:16px;
+ --sans:"Hind Siliguri","Noto Sans Bengali",system-ui,sans-serif;
+ --serif:"Noto Serif Bengali","Hind Siliguri",Georgia,serif;
+ --shadow-sm:0 1px 6px rgba(31,41,55,.06);--shadow-md:0 10px 28px rgba(31,41,55,.09);
+ --shadow-lg:0 22px 50px rgba(31,41,55,.14);--par:none;
+}
+html{background:var(--flow-bg)}
+body{background:var(--flow-bg)!important;color:var(--flow-ink)!important;
+ font-family:var(--sans)!important}
+h1,h2,h3,.brand,.countdown-title,.puja-day-name,.event b{font-family:var(--serif)!important;
+ color:var(--flow-ink)}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--flow-orange);outline-offset:2px}
+::selection{background:#FED7AA;color:#7C2D12}
+
+/* ===== header / nav: সাদা, গাঢ় লেখা (Flow desktop) ===== */
+.nav::before,.bar{background:rgba(255,255,255,.96)!important;backdrop-filter:blur(12px);
+ border-bottom:1px solid var(--flow-line)!important;box-shadow:0 1px 10px rgba(31,41,55,.05)}
+.brand{color:var(--flow-ink)!important;font-weight:700}
+.brand svg{color:var(--flow-orange)!important}
+.language-toggle{background:#fff!important;border:1px solid var(--flow-line)!important}
+.language-toggle button{color:var(--flow-ink)!important}
+.language-toggle button.active{background:var(--flow-orange)!important;color:#fff!important}
+.site-notification-bell,.mobile-menu-btn{background:#fff!important;color:var(--flow-ink)!important;
+ border:1px solid var(--flow-line)!important}
+.site-notification-bell:hover,.mobile-menu-btn:hover{background:var(--flow-cream)!important}
+.site-notification-badge{border-color:#fff!important;background:#DC2626!important}
+.back-top{color:var(--flow-orange-dk)!important;font-weight:600}
+.push-enable-btn{display:inline-flex;align-items:center;gap:7px;min-height:42px;padding:9px 18px;
+ border:0;border-radius:10px;background:var(--flow-orange);color:#fff;cursor:pointer;
+ font:600 15px/1.4 var(--sans);white-space:nowrap}
+.push-enable-btn:hover{background:var(--flow-orange-dk)}
+.push-enable-btn[disabled]{opacity:.75;cursor:default}
+@media(max-width:760px){.nav .push-enable-btn{display:none}}
+
+/* drawer: সাদা background, গাঢ় পড়া-যায় লেখা */
+.links{background:#fff!important;border-left:1px solid var(--flow-line)!important;
+ box-shadow:-18px 0 44px rgba(31,41,55,.16)!important}
+.links a{color:var(--flow-ink)!important;border-radius:12px}
+#siteMenu{background:#fff!important}
+#siteMenu a,#siteMenu span,#siteMenu li,#siteMenu div{color:var(--flow-ink)!important;opacity:1!important}
+#siteMenu a:hover{color:var(--flow-orange-dk)!important;background:var(--flow-cream)!important}
+.links a:hover,.links a:focus-visible{background:var(--flow-cream)!important;
+ color:var(--flow-orange-dk)!important}
+.nav:has(.links.mobile-open)::after{background:rgba(31,41,55,.35)!important}
+
+/* ===== hero: Flow-এর মতো হালকা, লেখা বামে ছবি ডানে ===== */
+.pro-hero{background:linear-gradient(180deg,#FFFDF9,#FFF7ED)!important;color:var(--flow-ink)!important;
+ min-height:auto!important;text-align:left!important;place-items:stretch!important}
+.pro-hero-overlay{display:none!important}
+.pro-hero::before{content:"";position:absolute;left:auto!important;top:calc(var(--nav-h,64px) + 34px);right:max(20px,6vw);
+ width:min(44vw,560px);height:min(58vh,520px);border-radius:24px;
+ background:url("temple.jpg") center 55%/cover no-repeat;
+ box-shadow:0 24px 60px rgba(31,41,55,.18);border:6px solid #fff}
+.pro-hero-content{position:relative;z-index:1;max-width:1180px;width:100%;margin:0 auto;
+ padding:calc(var(--nav-h,64px) + 64px) 20px 84px!important}
+.pro-badge{background:#FFEDD5!important;color:#C2410C!important;border:0!important;font-weight:600}
+.pro-hero h1{color:var(--flow-ink)!important;text-shadow:none!important;font-weight:800;
+ max-width:11ch;font-size:clamp(44px,7vw,84px)!important}
+.pro-hero p{color:#4B5563!important;font-family:var(--sans)!important;max-width:34ch}
+.orn{justify-content:flex-start!important;color:var(--flow-orange)!important}
+.pro-hero-actions{justify-content:flex-start!important}
+.btn,.pro-hero-actions a{background:var(--flow-orange)!important;color:#fff!important;
+ border-radius:12px!important;font-weight:600}
+.btn:hover,.pro-hero-actions a:hover{background:var(--flow-orange-dk)!important;color:#fff!important}
+.pro-hero-actions a.outline,.btn.ghost,.btn.secondary{background:#fff!important;
+ color:var(--flow-orange-dk)!important;border:1.5px solid var(--flow-orange)!important}
+.pro-hero-actions a.outline:hover,.btn.ghost:hover,.btn.secondary:hover{
+ background:var(--flow-cream)!important;color:var(--flow-orange-dk)!important}
+.push-status{margin-top:14px;font-size:15px;color:#9A3412;min-height:24px}
+@media(max-width:900px){
+ .pro-hero{text-align:center!important}
+ .pro-hero::before{position:relative;top:auto;right:auto;display:block;
+  width:calc(100% - 32px);height:300px;margin:calc(var(--nav-h,64px) + 18px) auto 0}
+ .pro-hero-content{padding:28px 20px 56px!important}
+ .pro-hero h1{margin-left:auto;margin-right:auto}
+ .pro-hero p{margin-left:auto;margin-right:auto}
+ .orn,.pro-hero-actions{justify-content:center!important}
+ .pro-hero-actions a{width:100%;max-width:420px}
+}
+
+/* ===== section / card ===== */
+main>section{background:var(--flow-bg)}
+#about,#gallery,#lokkhi-puja,#location,.puja-days-section,.problem-report-section{background:#fff!important}
+#utsav,#past,#prasadSection,#kali-puja{background:var(--flow-cream)!important;color:var(--flow-ink)!important}
+.eyebrow{color:var(--flow-orange-dk)!important;font-weight:700}
+.section-head h2,#kali-puja h2{color:var(--flow-ink)!important;font-weight:800}
+.section-head p,#kali-puja .section-head p{color:var(--flow-muted)!important}
+.card,.about-grid .card,#prasadCard,.problem-report-card,.person,.puja-day-card{
+ background:#fff!important;border:1px solid var(--flow-line)!important;border-radius:18px!important;
+ box-shadow:var(--shadow-sm)!important;color:var(--flow-ink)!important}
+.about-grid .card h3,#prasadTitle,.location-address h3,.puja-day-name{color:var(--flow-ink)!important}
+.highlight{background:#FFEDD5!important;color:#7C2D12!important;border-radius:14px!important}
+.highlight h3,.about-grid .card .highlight h3{color:#9A3412!important}
+.puja-day-number,.puja-day-link,.date{color:var(--flow-orange-dk)!important}
+.puja-day-desc,.event div+div,.location-address p,.small{color:var(--flow-muted)!important}
+.event{border-color:var(--flow-line)!important}
+.about-img{border-radius:20px!important;box-shadow:var(--shadow-md)!important}
+
+/* countdown: সাদা card, গেরুয়া সংখ্যা (Flow) */
+.countdown-box{background:#fff!important;color:var(--flow-ink)!important;
+ border:1.5px solid #FDBA74!important;border-radius:22px!important;box-shadow:var(--shadow-sm)}
+.countdown-title{color:var(--flow-ink)!important;font-weight:700}
+.countdown-sub{color:var(--flow-muted)!important}
+.countdown-unit{background:#FFF7ED!important;border:1.5px solid #FDBA74!important;border-radius:14px!important}
+.countdown-num{color:var(--flow-orange)!important;font-family:var(--serif)!important;font-weight:800}
+.countdown-label{color:var(--flow-ink)!important}
+
+/* gallery / tabs (Flow gallery) */
+.tabs-in a,.tab{border-radius:99px!important}
+.tabs a[aria-current="page"],.tabs-in a[aria-current="page"]{
+ background:var(--flow-orange)!important;color:#fff!important}
+.gallery-grid>div,.gallery>div,.gallery figure{background:#fff!important;
+ border:1px solid var(--flow-line)!important;border-radius:16px!important;box-shadow:var(--shadow-sm)}
+.uploaded-photo-caption{color:var(--flow-ink)!important;background:#fff!important;
+ border-top:1px solid var(--flow-line)!important;font-family:var(--sans)}
+.page-head{background:linear-gradient(180deg,#FFFDF9,#FFF7ED)!important;color:var(--flow-ink)!important}
+.page-head::before,.page-head::after{display:none!important;content:none!important}
+.ph-in{position:relative;z-index:1}
+.eyebrow::before,.eyebrow::after{display:none!important;content:none!important}
+.back,a.back{display:inline-block;background:var(--flow-orange)!important;color:#fff!important;
+button[type=submit]{background:var(--flow-orange)!important;color:#fff!important;border:0!important;border-radius:12px!important}
+button[type=submit]:hover{background:var(--flow-orange-dk)!important}padding:12px 26px;border-radius:99px;text-decoration:none}
+.back:hover{background:var(--flow-orange-dk)!important}
+.login-mobile-brand b{color:var(--flow-ink)!important}
+.login-mobile-brand span{background:#FFEDD5!important;color:var(--flow-orange-dk)!important}
+html,body{background:var(--flow-bg)!important}
+body::before,body::after{background:none!important}
+.wrap{background:var(--flow-bg)!important}
+.section-head::before,.sec-head::before{display:none!important;content:none!important}
+.page-head h1{color:var(--flow-ink)!important;font-weight:800}
+.page-head p,.kicker{color:var(--flow-muted)!important}
+.kicker{color:var(--flow-orange-dk)!important;font-weight:700}
+.note{color:var(--flow-muted)!important}
+.back{color:var(--flow-orange-dk)!important;font-weight:700}
+.person .num{background:#FFEDD5!important;color:#C2410C!important}
+.person .role{color:var(--flow-orange-dk)!important}
+.person .name{color:var(--flow-ink)!important}
+
+/* location / map card */
+.map-card{background:#fff!important;color:var(--flow-ink)!important;
+ border:1.5px solid #FDBA74!important;border-radius:22px!important;box-shadow:var(--shadow-sm)}
+.map-card h3{color:var(--flow-ink)!important}
+.map-card p{color:var(--flow-muted)!important}
+
+/* form input */
+input,select,textarea{background:#fff!important;color:var(--flow-ink)!important;
+ border:1px solid #E5D5C3!important;border-radius:12px!important;font-family:var(--sans)!important}
+input:focus,select:focus,textarea:focus{outline:2px solid var(--flow-orange)!important;
+ border-color:var(--flow-orange)!important}
+label{color:var(--flow-ink)!important}
+.enter-btn,.problem-report-card button[type=submit],.problem-report-fab{
+ background:var(--flow-orange)!important;color:#fff!important;border-radius:12px!important}
+.enter-btn:hover{background:var(--flow-orange-dk)!important}
+
+/* visitor optional section (gate নয়) */
+.welcome{position:static!important;inset:auto!important;z-index:auto!important;
+ display:block!important;overflow:visible!important;padding:clamp(48px,7vw,80px) 20px!important;
+ background:#fff!important}
+.welcome.hide{opacity:1!important;visibility:visible!important;pointer-events:auto!important}
+.welcome-card{box-shadow:var(--shadow-md)!important;border:1px solid var(--flow-line)!important;
+ border-top:5px solid var(--flow-orange)!important;border-radius:22px!important;background:#fff!important}
+.welcome-card::before{content:"ॐ"!important;background:none!important;height:auto!important;
+ color:var(--flow-orange)!important}
+.welcome-card h1{color:var(--flow-ink)!important}
+.welcome-kicker{color:var(--flow-orange-dk)!important;font-weight:700}
+.visitor-optional-note{text-align:center;color:var(--flow-muted);font-size:15px;margin-top:6px}
+.visitor-form h2{color:var(--flow-ink)!important;border-top:1px solid var(--flow-line)!important}
+.visitor-error{color:#B91C1C!important}
+.visitor-success{color:#15803D!important}
+
+/* notification panel */
+.site-notification-panel{background:#fff!important;border:1px solid var(--flow-line)!important;color:var(--flow-ink)!important}
+.site-notification-head{background:#fff!important;color:var(--flow-ink)!important;
+ border-bottom:1px solid var(--flow-line)}
+.site-notification-head button{color:var(--flow-ink)!important}
+.site-notification-item{border-bottom:1px solid var(--flow-line)!important}
+.site-notification-item:hover{background:var(--flow-cream)!important}
+.site-notification-item h3{color:var(--flow-ink)!important}
+.site-notification-category{background:#FFEDD5!important;color:#9A3412!important}
+.site-notification-tools button{background:#fff!important;color:var(--flow-orange-dk)!important;
+ border:1px solid #FDBA74!important}
+
+/* footer: হালকা */
+.site-footer{background:#FFF7ED!important;color:#4B5563!important;border-top:1px solid var(--flow-line)}
+.site-footer::before{background:var(--flow-orange)!important}
+.footer-om{color:var(--flow-orange)!important}
+.site-footer h3{color:var(--flow-ink)!important}
+.contact-fb{border:1.5px solid var(--flow-orange)!important;color:var(--flow-orange-dk)!important;
+ background:#fff!important}
+.admin-link{color:#9CA3AF!important}
+
+/* ===== admin / notifications / send: Flow admin-এর মতো হালকা dashboard ===== */
+.wrap{color:var(--flow-ink)}
+.login-shell,.login-art,.login-form-side{background:#fff!important;color:var(--flow-ink)!important}
+.login-art{background:linear-gradient(180deg,#FFF7ED,#FFEDD5)!important}
+.login-art h1,.login-form-head h2{color:var(--flow-ink)!important}
+.login-kicker,.login-eyebrow,.login-art-note{color:var(--flow-orange-dk)!important}
+.login-art-lead,.login-art-foot,.login-form-head p,.login-security-note,.login-copyright{
+ color:var(--flow-muted)!important}
+.login-brand-mark,.login-lock{color:var(--flow-orange)!important}
+.admin-head{background:#fff!important;color:var(--flow-ink)!important;
+ border-bottom:1px solid var(--flow-line)!important}
+.admin-brand{color:var(--flow-ink)!important}
+.admin-brand svg{color:var(--flow-orange)!important}
+.admin-head a,.admin-head button{color:var(--flow-orange-dk)!important}
+.admin-navbar{background:#fff!important;border-bottom:1px solid var(--flow-line)!important}
+.admin-navbar a{color:var(--flow-ink)!important;border-radius:99px!important}
+.admin-navbar a:hover{background:var(--flow-cream)!important;color:var(--flow-orange-dk)!important}
+.admin-navbar a[aria-current="page"]{background:var(--flow-orange)!important;color:#fff!important}
+.stat{background:#FFF7ED!important;border:1px solid var(--flow-line)!important;
+ border-radius:16px!important;color:var(--flow-ink)!important}
+.stat b{color:var(--flow-orange-dk)!important;font-family:var(--serif)}
+.hero{background:linear-gradient(180deg,#FFFDF9,#FFF7ED)!important;color:var(--flow-ink)!important;
+ border:1px solid var(--flow-line)!important;border-radius:20px!important}
+.hero h1{color:var(--flow-ink)!important}
+.muted,.status{color:var(--flow-muted)!important}
+table{color:var(--flow-ink)}
+th{background:#FFF7ED!important;color:var(--flow-ink)!important}
+td{border-color:var(--flow-line)!important}
 </style>
 </body>
 </html>
