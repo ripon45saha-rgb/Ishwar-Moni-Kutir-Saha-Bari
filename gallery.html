@@ -3,8 +3,7 @@
 <head>
 <meta name="color-scheme" content="light">
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#FFF7ED"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Bengali:wght@400;500;600;700&family=Noto+Serif+Bengali:wght@400;600&family=Tiro+Bangla:ital@0;1&display=swap" rel="stylesheet">
-<title>গ্যালারি — ঈশ্বরমনি কুঠির অ্যাডমিন</title>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#FFF7ED"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><title>গ্যালারি — ঈশ্বরমনি কুঠির অ্যাডমিন</title>
 <style>
 *{box-sizing:border-box}body{margin:0;font-family:Arial,"Noto Sans Bengali",sans-serif;background:#fff8eb;color:#32100e}
 .wrap{max-width:1200px;margin:auto;padding:20px}.card{background:white;border:1px solid #ead7b0;border-radius:18px;padding:20px;box-shadow:0 8px 30px rgba(70,25,10,.08)}
@@ -20,7 +19,7 @@ th{background:#7a1717;color:#fff;position:sticky;top:0}tr:hover td{background:#f
 .empty{text-align:center;padding:35px;color:#5e4a47}@media(max-width:700px){.wrap{padding:12px}.stats{grid-template-columns:1fr}.login{margin:4vh auto}}
 
 .editor-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.editor-card{background:#fff;border:1px solid #ead7b0;border-radius:16px;padding:18px;margin-bottom:18px}.editor-card textarea,.editor-card select,.editor-card input[type=text],.editor-card input[type=datetime-local],.editor-card input[type=url]{width:100%;padding:12px;border:1px solid #d9c49c;border-radius:10px;background:#fff;font:inherit}.editor-card textarea{min-height:110px;resize:vertical}.editor-help{font-size:12px;color:#5e4a47;margin-top:6px}.save-row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}.ok{color:#176b32;font-weight:700}.editor-nav-row{display:grid;grid-template-columns:1fr 1fr auto;gap:8px;margin-bottom:8px}.committee-editor-row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr) auto;gap:8px;margin:10px 0;padding:10px;background:#fffdf7;border:1px solid #ead7b0;border-radius:12px}.committee-editor-row input{width:100%;padding:11px;border:1px solid #d9c49c;border-radius:9px;font:inherit}.committee-editor-row button{white-space:nowrap}@media(max-width:700px){.committee-editor-row{grid-template-columns:1fr}.committee-editor-row button{width:100%}}.editor-nav-row input{margin:0}@media(max-width:700px){.editor-grid{grid-template-columns:1fr}.editor-nav-row{grid-template-columns:1fr}.editor-nav-row button{width:100%}}
-.admin-navbar{position:sticky;top:0;z-index:20;display:flex;gap:8px;overflow-x:auto;padding:10px;margin:0 0 18px;background:rgba(255,248,233,.96);backdrop-filter:blur(10px);border:1px solid #ead7b0;border-radius:16px;box-shadow:0 8px 22px rgba(70,25,10,.08)}.admin-navbar a{white-space:nowrap;text-decoration:none;background:#fff;border:1px solid #ead7b0;color:#6f1118;padding:10px 13px;border-radius:10px;font-size:13px;font-weight:800}.admin-navbar a:hover,.admin-navbar a:focus{background:#6f1118;color:white}.admin-section-active{outline:2px solid #d6a84f;outline-offset:2px;scroll-margin-top:90px}@media(max-width:700px){.admin-navbar{margin:0 0 12px;padding:8px}.admin-navbar a{padding:9px 11px}}
+.admin-navbar{position:sticky;top:0;z-index:20;display:flex;gap:8px;overflow-x:auto;padding:10px;margin:0 0 18px;background:rgba(255,248,233,.96);border:1px solid #ead7b0;border-radius:16px;box-shadow:0 8px 22px rgba(70,25,10,.08)}.admin-navbar a{white-space:nowrap;text-decoration:none;background:#fff;border:1px solid #ead7b0;color:#6f1118;padding:10px 13px;border-radius:10px;font-size:13px;font-weight:800}.admin-navbar a:hover,.admin-navbar a:focus{background:#6f1118;color:white}.admin-section-active{outline:2px solid #d6a84f;outline-offset:2px;scroll-margin-top:90px}@media(max-width:700px){.admin-navbar{margin:0 0 12px;padding:8px}.admin-navbar a{padding:9px 11px}}
 
 /* Separate admin pages: show only the selected workspace after login */
 body[data-admin-view="overview"] #clickAnalytics,body[data-admin-view="overview"] #editorSection,body[data-admin-view="overview"] #committeeEditorCard,body[data-admin-view="overview"] #photosSection{display:none!important}
@@ -97,7 +96,7 @@ h1,h2,h3{font-family:var(--serif);font-weight:400;line-height:1.4;color:var(--de
 .admin-brand small{display:block;font:400 13px/1.3 var(--sans);color:#d9bdad}
 .admin-head a,.admin-head button{display:inline-flex;align-items:center;min-height:40px;padding:8px 16px;border:1px solid rgba(236,208,138,.45);border-radius:99px;background:transparent;color:var(--gold-lt);font:500 14px/1.3 var(--sans);cursor:pointer}
 .admin-head a:hover,.admin-head button:hover{background:rgba(236,208,138,.14)}
-.admin-navbar{position:sticky;top:8px;z-index:20;display:flex;gap:4px;overflow-x:auto;padding:6px;margin:0 0 20px;background:#fff;border:1px solid var(--line);border-radius:14px;box-shadow:0 6px 20px rgba(60,10,15,.06);backdrop-filter:none}
+.admin-navbar{position:sticky;top:8px;z-index:20;display:flex;gap:4px;overflow-x:auto;padding:6px;margin:0 0 20px;background:#fff;border:1px solid var(--line);border-radius:14px;box-shadow:0 6px 20px rgba(60,10,15,.06);}
 .admin-navbar a{white-space:nowrap;padding:10px 16px;border:0;border-radius:10px;background:transparent;color:var(--muted);font-size:15px;font-weight:600;line-height:1.4}
 .admin-navbar a:hover,.admin-navbar a:focus{background:var(--paper);color:var(--maroon)}
 .admin-navbar a[aria-current="page"],.admin-navbar a[aria-current="page"]:hover{background:var(--maroon);color:#fff;border:0}
@@ -756,7 +755,7 @@ a{color:inherit}
 ::selection{background:#FED7AA;color:#7C2D12}
 
 /* ===== header / nav: সাদা, গাঢ় লেখা (Flow desktop) ===== */
-.nav::before,.bar{background:rgba(255,255,255,.96)!important;backdrop-filter:blur(12px);
+.nav::before,.bar{background:rgba(255,255,255,.96)!important;
  border-bottom:1px solid var(--flow-line)!important;box-shadow:0 1px 10px rgba(31,41,55,.05)}
 .brand{color:var(--flow-ink)!important;font-weight:700}
 .brand svg{color:var(--flow-orange)!important}
@@ -792,7 +791,7 @@ a{color:inherit}
 .pro-hero-overlay{display:none!important}
 .pro-hero::before{content:"";position:absolute;left:auto!important;top:calc(var(--nav-h,64px) + 34px);right:max(20px,6vw);
  width:min(44vw,560px);height:min(58vh,520px);border-radius:24px;
- background:url("temple.jpg") center 55%/cover no-repeat;
+ background:url("images/temple-hero.webp") center 55%/cover no-repeat;
  box-shadow:0 24px 60px rgba(31,41,55,.18);border:6px solid #fff}
 .pro-hero-content{position:relative;z-index:1;max-width:1180px;width:100%;margin:0 auto;
  padding:calc(var(--nav-h,64px) + 64px) 20px 84px!important}
